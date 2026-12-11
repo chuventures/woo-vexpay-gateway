@@ -21,8 +21,8 @@ msgid "VEXPay Gateway for WooCommerce"
 msgstr "Pasarela VEXPay para WooCommerce"
 
 #. Plugin URI of the plugin
-msgid "https://github.com/chuventures/woo-vexpay-gateway"
-msgstr "https://github.com/chuventures/woo-vexpay-gateway"
+msgid "https://vexpay.app/?utm_source=wp-plugins&utm_campaign=plugin-uri&utm_medium=wp-dash"
+msgstr "https://vexpay.app/?utm_source=wp-plugins&utm_campaign=plugin-uri&utm_medium=wp-dash"
 
 #. Description of the plugin
 msgid "Accept Venezuela Débito inmediato payments via VEXPay."
@@ -37,8 +37,8 @@ msgid "VEXPay"
 msgstr "VEXPay"
 
 #. Author URI of the plugin
-msgid "https://banking.chuventures.com"
-msgstr "https://banking.chuventures.com"
+msgid "https://vexpay.app/?utm_source=wp-plugins&utm_campaign=author-uri&utm_medium=wp-dash"
+msgstr "https://vexpay.app/?utm_source=wp-plugins&utm_campaign=author-uri&utm_medium=wp-dash"
 
 #: includes/class-vexpay-api-client.php:217
 msgid "VEXPay API key is not configured."
