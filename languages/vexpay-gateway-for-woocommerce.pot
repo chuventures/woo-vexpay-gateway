@@ -2,14 +2,14 @@
 # This file is distributed under the same license as the VEXPay Gateway for WooCommerce plugin.
 msgid ""
 msgstr ""
-"Project-Id-Version: VEXPay Gateway for WooCommerce 1.0.0\n"
+"Project-Id-Version: VEXPay Gateway for WooCommerce 1.5.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/vexpay-gateway-for-woocommerce\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-08-07T15:52:32+00:00\n"
+"POT-Creation-Date: 2026-12-11T20:24:04+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.4.0\n"
 "X-Domain: vexpay-gateway-for-woocommerce\n"
@@ -19,31 +19,52 @@ msgid "VEXPay Gateway for WooCommerce"
 msgstr ""
 
 #. Plugin URI of the plugin
-msgid "https://github.com/chuventures/woo-vexpay-gateway"
+msgid "https://vexpay.app/?utm_source=wp-plugins&utm_campaign=plugin-uri&utm_medium=wp-dash"
 msgstr ""
 
 #. Description of the plugin
-msgid "Accept Venezuela Débito inmediato payments via VEXPay."
+msgid "Accept Venezuela Débito inmediato, Pago Móvil, card (VPOS) and USDT payments via VEXPay."
 msgstr ""
 
 #. Author of the plugin
 #: includes/class-vexpay-gateway.php:20
-#: includes/class-vexpay-gateway.php:381
-#: includes/class-vexpay-gateway.php:2454
-#: includes/class-vexpay-gateway.php:2523
+#: includes/class-vexpay-gateway.php:388
+#: includes/class-vexpay-gateway.php:2497
+#: includes/class-vexpay-gateway.php:2566
 msgid "VEXPay"
 msgstr ""
 
 #. Author URI of the plugin
-msgid "https://banking.chuventures.com"
+msgid "https://vexpay.app/?utm_source=wp-plugins&utm_campaign=author-uri&utm_medium=wp-dash"
 msgstr ""
 
-#: includes/class-vexpay-api-client.php:217
+#: includes/class-vexpay-api-client.php:336
 msgid "VEXPay API key is not configured."
 msgstr ""
 
-#: includes/class-vexpay-api-client.php:252
+#: includes/class-vexpay-api-client.php:372
 msgid "VEXPay API request failed."
+msgstr ""
+
+#: includes/class-vexpay-blocks-payment-method-pago-movil.php:74
+#: includes/class-vexpay-gateway-pago-movil.php:43
+#: includes/class-vexpay-gateway-pago-movil.php:66
+#: assets/js/blocks-pago-movil.js:20
+msgid "Pago Móvil (VEX Pay)"
+msgstr ""
+
+#: includes/class-vexpay-blocks-payment-method-usdt.php:74
+#: includes/class-vexpay-gateway-usdt.php:45
+#: includes/class-vexpay-gateway-usdt.php:68
+#: assets/js/blocks-usdt.js:20
+msgid "USDT (VEXPay)"
+msgstr ""
+
+#: includes/class-vexpay-blocks-payment-method-vpos.php:93
+#: includes/class-vexpay-gateway-vpos.php:32
+#: includes/class-vexpay-gateway-vpos.php:54
+#: assets/js/blocks-vpos.js:19
+msgid "Tarjeta (VEXPay)"
 msgstr ""
 
 #: includes/class-vexpay-blocks-payment-method.php:92
@@ -53,6 +74,347 @@ msgstr ""
 #: includes/class-vexpay-gateway.php:82
 #: includes/class-vexpay-gateway.php:153
 msgid "Débito inmediato (VEXPay)"
+msgstr ""
+
+#: includes/class-vexpay-gateway-pago-movil.php:34
+msgid "VEX Pay — Pago Móvil"
+msgstr ""
+
+#: includes/class-vexpay-gateway-pago-movil.php:35
+msgid "Accept Pago Móvil through a VEX Pay hosted checkout. The buyer can pay in several transfers. Uses the same API key as VEX Pay Débito inmediato. Pago Móvil must be enabled on your VEX Pay account."
+msgstr ""
+
+#: includes/class-vexpay-gateway-pago-movil.php:44
+#: includes/class-vexpay-gateway-pago-movil.php:73
+msgid "Paga con Pago Móvil desde la app de tu banco. Te mostraremos los datos para enviarlo."
+msgstr ""
+
+#: includes/class-vexpay-gateway-pago-movil.php:57
+#: includes/class-vexpay-gateway-usdt.php:59
+#: includes/class-vexpay-gateway-vpos.php:45
+#: includes/class-vexpay-gateway.php:144
+msgid "Enable/Disable"
+msgstr ""
+
+#: includes/class-vexpay-gateway-pago-movil.php:59
+msgid "Enable VEX Pay Pago Móvil"
+msgstr ""
+
+#: includes/class-vexpay-gateway-pago-movil.php:63
+#: includes/class-vexpay-gateway-usdt.php:65
+#: includes/class-vexpay-gateway-vpos.php:51
+#: includes/class-vexpay-gateway.php:150
+msgid "Title"
+msgstr ""
+
+#: includes/class-vexpay-gateway-pago-movil.php:65
+#: includes/class-vexpay-gateway-usdt.php:67
+#: includes/class-vexpay-gateway-vpos.php:53
+#: includes/class-vexpay-gateway.php:152
+msgid "Payment method title at checkout."
+msgstr ""
+
+#: includes/class-vexpay-gateway-pago-movil.php:70
+#: includes/class-vexpay-gateway-usdt.php:72
+#: includes/class-vexpay-gateway-vpos.php:58
+#: includes/class-vexpay-gateway.php:157
+msgid "Description"
+msgstr ""
+
+#: includes/class-vexpay-gateway-pago-movil.php:72
+#: includes/class-vexpay-gateway-usdt.php:74
+#: includes/class-vexpay-gateway-vpos.php:60
+#: includes/class-vexpay-gateway.php:159
+msgid "Shown under the payment method at checkout."
+msgstr ""
+
+#: includes/class-vexpay-gateway-pago-movil.php:77
+#: includes/class-vexpay-gateway-usdt.php:79
+#: includes/class-vexpay-gateway-vpos.php:65
+msgid "API key"
+msgstr ""
+
+#: includes/class-vexpay-gateway-pago-movil.php:78
+msgid "This gateway shares the API key, Sandbox toggle and webhook secret configured under WooCommerce → Settings → Payments → VEXPay (Débito inmediato). If the buyer pays only part of the total, the order goes On hold until the rest arrives; if the rest never arrives, the order is cancelled and VEX Pay support refunds the buyer."
+msgstr ""
+
+#: includes/class-vexpay-gateway-pago-movil.php:146
+msgid "Pago Móvil"
+msgstr ""
+
+#: includes/class-vexpay-gateway-pago-movil.php:150
+#: includes/class-vexpay-gateway-usdt.php:183
+#: includes/class-vexpay-gateway-vpos.php:140
+#: includes/class-vexpay-gateway.php:613
+#: includes/class-vexpay-gateway.php:2048
+#: includes/class-vexpay-gateway.php:2290
+#: assets/js/blocks-pago-movil.js:30
+#: assets/js/blocks-usdt.js:30
+#: assets/js/blocks-vpos.js:135
+#: assets/js/blocks.js:554
+msgid "SANDBOX"
+msgstr ""
+
+#: includes/class-vexpay-gateway-pago-movil.php:151
+#: includes/class-vexpay-gateway-usdt.php:184
+#: assets/js/blocks-pago-movil.js:32
+#: assets/js/blocks-usdt.js:32
+msgid "No real funds move here."
+msgstr ""
+
+#: includes/class-vexpay-gateway-pago-movil.php:161
+#: includes/class-vexpay-gateway-usdt.php:194
+#: includes/class-vexpay-gateway-vpos.php:209
+#: includes/class-vexpay-gateway.php:741
+#: includes/class-vexpay-gateway.php:1944
+#: assets/js/blocks-pago-movil.js:40
+#: assets/js/blocks-usdt.js:40
+#: assets/js/blocks-vpos.js:276
+#: assets/js/blocks.js:848
+msgid "Secured by VEXPay"
+msgstr ""
+
+#: includes/class-vexpay-gateway-pago-movil.php:175
+#: includes/class-vexpay-gateway-usdt.php:208
+#: includes/class-vexpay-gateway-vpos.php:302
+#: includes/class-vexpay-gateway.php:1303
+#: includes/class-vexpay-gateway.php:2417
+#: includes/class-vexpay-gateway.php:2613
+#: includes/class-vexpay-gateway.php:2779
+#: includes/class-vexpay-gateway.php:2783
+msgid "Order not found."
+msgstr ""
+
+#. translators: %s: order number
+#: includes/class-vexpay-gateway-pago-movil.php:205
+#: includes/class-vexpay-gateway-usdt.php:239
+#: includes/class-vexpay-gateway.php:1832
+#: includes/class-vexpay-helpers.php:1180
+msgid "Order #%s"
+msgstr ""
+
+#: includes/class-vexpay-gateway-pago-movil.php:217
+msgid "Pago Móvil is not available right now. Please choose another payment method."
+msgstr ""
+
+#: includes/class-vexpay-gateway-pago-movil.php:224
+msgid "Awaiting Pago Móvil (VEX Pay hosted checkout)."
+msgstr ""
+
+#: includes/class-vexpay-gateway-pago-movil.php:393
+msgid "Automatic refunds are not available for Pago Móvil. Ask VEX Pay support to refund the buyer."
+msgstr ""
+
+#: includes/class-vexpay-gateway-usdt.php:36
+msgid "VEXPay — USDT"
+msgstr ""
+
+#: includes/class-vexpay-gateway-usdt.php:37
+msgid "Accept USDT through a VEXPay hosted checkout. Uses the same API key as VEXPay Débito inmediato. USDT must be enabled on your VEXPay account."
+msgstr ""
+
+#: includes/class-vexpay-gateway-usdt.php:46
+#: includes/class-vexpay-gateway-usdt.php:75
+msgid "Paga con USDT. Te mostraremos la dirección de depósito en la red que elijas."
+msgstr ""
+
+#: includes/class-vexpay-gateway-usdt.php:61
+msgid "Enable VEXPay USDT"
+msgstr ""
+
+#: includes/class-vexpay-gateway-usdt.php:80
+msgid "This gateway shares the API key and Sandbox toggle configured under WooCommerce → Settings → Payments → VEXPay (Débito inmediato). USDT sales settle to your VEXPay USDT balance, not to VES."
+msgstr ""
+
+#: includes/class-vexpay-gateway-usdt.php:179
+msgid "USDT"
+msgstr ""
+
+#: includes/class-vexpay-gateway-usdt.php:251
+msgid "USDT payments are not available right now. Please choose another payment method."
+msgstr ""
+
+#: includes/class-vexpay-gateway-usdt.php:258
+msgid "Awaiting USDT payment (VEXPay hosted checkout)."
+msgstr ""
+
+#. translators: 1: USDT received 2: network
+#: includes/class-vexpay-gateway-usdt.php:329
+msgid "VEXPay USDT: less than the order total was received (%1$s USDT on %2$s). The funds are in your VEXPay USDT balance — settle the difference with the buyer before fulfilling."
+msgstr ""
+
+#. translators: 1: USDT received 2: network 3: payment id
+#: includes/class-vexpay-gateway-usdt.php:341
+msgid "VEXPay USDT payment completed: %1$s USDT on %2$s (%3$s)."
+msgstr ""
+
+#: includes/class-vexpay-gateway-usdt.php:368
+msgid "Automatic refunds are not available for USDT. Send the refund to the buyer from your VEXPay USDT balance."
+msgstr ""
+
+#: includes/class-vexpay-gateway-vpos.php:23
+msgid "VEXPay — Tarjeta"
+msgstr ""
+
+#: includes/class-vexpay-gateway-vpos.php:24
+msgid "Accept Visa/Mastercard/Maestro charges via VEXPay VPOS. Uses the same API key as VEXPay Débito inmediato."
+msgstr ""
+
+#: includes/class-vexpay-gateway-vpos.php:33
+#: includes/class-vexpay-gateway-vpos.php:61
+msgid "Paga con tarjeta de crédito o débito."
+msgstr ""
+
+#: includes/class-vexpay-gateway-vpos.php:47
+msgid "Enable VEXPay Tarjeta (VPOS)"
+msgstr ""
+
+#: includes/class-vexpay-gateway-vpos.php:66
+msgid "This gateway shares the API key and Sandbox toggle configured under WooCommerce → Settings → Payments → VEXPay (Débito inmediato). There is nothing to configure here beyond enabling it."
+msgstr ""
+
+#: includes/class-vexpay-gateway-vpos.php:69
+#: includes/class-vexpay-gateway.php:200
+msgid "Show VES estimate"
+msgstr ""
+
+#: includes/class-vexpay-gateway-vpos.php:71
+#: includes/class-vexpay-gateway.php:202
+msgid "Display BCV VES amount at checkout (display only)"
+msgstr ""
+
+#: includes/class-vexpay-gateway-vpos.php:136
+msgid "Tarjeta"
+msgstr ""
+
+#: includes/class-vexpay-gateway-vpos.php:141
+#: assets/js/blocks-vpos.js:136
+msgid "No real money moves here. Use a VEXPay sandbox test card."
+msgstr ""
+
+#. translators: %s: VES amount
+#: includes/class-vexpay-gateway-vpos.php:150
+#: includes/class-vexpay-gateway.php:629
+#: includes/class-vexpay-gateway.php:1854
+#: includes/class-vexpay-gateway.php:1914
+msgid "Bs. %s"
+msgstr ""
+
+#. translators: %s: BCV FX rate
+#: includes/class-vexpay-gateway-vpos.php:151
+#: includes/class-vexpay-gateway.php:630
+#: includes/class-vexpay-gateway.php:1867
+msgid "BCV %s"
+msgstr ""
+
+#: includes/class-vexpay-gateway-vpos.php:159
+#: assets/js/blocks-vpos.js:161
+msgid "Card number"
+msgstr ""
+
+#: includes/class-vexpay-gateway-vpos.php:164
+#: assets/js/blocks-vpos.js:176
+msgid "Expiry (MM/YY)"
+msgstr ""
+
+#: includes/class-vexpay-gateway-vpos.php:169
+#: assets/js/blocks-vpos.js:187
+msgid "CVV"
+msgstr ""
+
+#: includes/class-vexpay-gateway-vpos.php:174
+#: assets/js/blocks-vpos.js:202
+msgid "Card brand"
+msgstr ""
+
+#: includes/class-vexpay-gateway-vpos.php:176
+#: assets/js/blocks-vpos.js:210
+msgid "Select…"
+msgstr ""
+
+#: includes/class-vexpay-gateway-vpos.php:183
+#: assets/js/blocks-vpos.js:215
+msgid "Account type"
+msgstr ""
+
+#: includes/class-vexpay-gateway-vpos.php:191
+#: assets/js/blocks-vpos.js:231
+msgid "Cardholder name"
+msgstr ""
+
+#: includes/class-vexpay-gateway-vpos.php:196
+#: assets/js/blocks-vpos.js:243
+msgid "Cardholder cédula / RIF"
+msgstr ""
+
+#: includes/class-vexpay-gateway-vpos.php:198
+#: includes/class-vexpay-gateway.php:668
+#: includes/class-vexpay-gateway.php:2323
+#: assets/js/blocks-vpos.js:251
+#: assets/js/blocks.js:756
+msgid "Document type"
+msgstr ""
+
+#: includes/class-vexpay-gateway-vpos.php:203
+#: includes/class-vexpay-gateway.php:680
+#: includes/class-vexpay-gateway.php:2335
+#: assets/js/blocks-vpos.js:265
+#: assets/js/blocks.js:775
+msgid "Document number"
+msgstr ""
+
+#: includes/class-vexpay-gateway-vpos.php:262
+#: assets/js/blocks-vpos.js:74
+msgid "Enter a valid card number."
+msgstr ""
+
+#: includes/class-vexpay-gateway-vpos.php:266
+#: assets/js/blocks-vpos.js:80
+msgid "Enter a valid expiry date (MM/YY)."
+msgstr ""
+
+#: includes/class-vexpay-gateway-vpos.php:270
+#: assets/js/blocks-vpos.js:86
+msgid "Enter a valid CVV."
+msgstr ""
+
+#: includes/class-vexpay-gateway-vpos.php:274
+#: assets/js/blocks-vpos.js:92
+msgid "Select the card brand."
+msgstr ""
+
+#: includes/class-vexpay-gateway-vpos.php:278
+msgid "Select the account type."
+msgstr ""
+
+#: includes/class-vexpay-gateway-vpos.php:282
+#: assets/js/blocks-vpos.js:98
+msgid "Enter the cardholder name."
+msgstr ""
+
+#: includes/class-vexpay-gateway-vpos.php:286
+msgid "Enter a valid cardholder cédula/RIF (e.g. V12345678)."
+msgstr ""
+
+#: includes/class-vexpay-gateway-vpos.php:308
+msgid "Invalid card details."
+msgstr ""
+
+#: includes/class-vexpay-gateway-vpos.php:355
+msgid "Too many card attempts. Please wait a while and try again, or use another payment method."
+msgstr ""
+
+#: includes/class-vexpay-gateway-vpos.php:369
+msgid "The card was not accepted. Try another card or payment method."
+msgstr ""
+
+#. translators: 1: payment id 2: masked card last 4
+#: includes/class-vexpay-gateway-vpos.php:416
+msgid "VEXPay VPOS charge completed (%1$s)%2$s."
+msgstr ""
+
+#: includes/class-vexpay-gateway-vpos.php:438
+msgid "Automatic refunds are not available for VEXPay Tarjeta yet. Handle the reversal with your bank/processor."
 msgstr ""
 
 #: includes/class-vexpay-gateway.php:21
@@ -72,28 +434,8 @@ msgstr ""
 msgid "Pay from your bank account with an SMS OTP from your bank."
 msgstr ""
 
-#: includes/class-vexpay-gateway.php:144
-msgid "Enable/Disable"
-msgstr ""
-
 #: includes/class-vexpay-gateway.php:146
 msgid "Enable VEXPay Débito inmediato"
-msgstr ""
-
-#: includes/class-vexpay-gateway.php:150
-msgid "Title"
-msgstr ""
-
-#: includes/class-vexpay-gateway.php:152
-msgid "Payment method title at checkout."
-msgstr ""
-
-#: includes/class-vexpay-gateway.php:157
-msgid "Description"
-msgstr ""
-
-#: includes/class-vexpay-gateway.php:159
-msgid "Shown under the payment method at checkout."
 msgstr ""
 
 #: includes/class-vexpay-gateway.php:163
@@ -144,560 +486,712 @@ msgstr ""
 msgid "Stored after automatic registration. Leave blank to re-register on save."
 msgstr ""
 
-#: includes/class-vexpay-gateway.php:200
-msgid "Show VES estimate"
-msgstr ""
-
-#: includes/class-vexpay-gateway.php:202
-msgid "Display BCV VES amount at checkout (display only)"
-msgstr ""
-
 #: includes/class-vexpay-gateway.php:206
-msgid "Debug log"
+msgid "Marketplace splits"
 msgstr ""
 
 #: includes/class-vexpay-gateway.php:208
+msgid "Split each payment between VEX Pay comercios"
+msgstr ""
+
+#: includes/class-vexpay-gateway.php:210
+msgid "For marketplaces. Map each product to a comercio with the \"Comercio (VEX Pay)\" field (or the vexpay_line_item_merchant_id filter). Débito and card payments then send one share per comercio; shipping, fees and unmapped items stay with you. USDT is hidden for carts with comercio items. Leave off for a regular store."
+msgstr ""
+
+#: includes/class-vexpay-gateway.php:213
+msgid "Debug log"
+msgstr ""
+
+#: includes/class-vexpay-gateway.php:215
 msgid "Enable logging"
 msgstr ""
 
 #. translators: %s: WooCommerce logs URL path hint
-#: includes/class-vexpay-gateway.php:212
+#: includes/class-vexpay-gateway.php:219
 msgid "Logs appear under WooCommerce → Status → Logs (source: vexpay). Never log API keys."
 msgstr ""
 
-#: includes/class-vexpay-gateway.php:356
+#: includes/class-vexpay-gateway.php:363
 msgid "Test connection"
 msgstr ""
 
-#: includes/class-vexpay-gateway.php:455
+#: includes/class-vexpay-gateway.php:462
 msgid "Testing…"
 msgstr ""
 
-#: includes/class-vexpay-gateway.php:456
+#: includes/class-vexpay-gateway.php:463
 msgid "Connection failed."
 msgstr ""
 
-#: includes/class-vexpay-gateway.php:468
+#: includes/class-vexpay-gateway.php:475
 msgid "You do not have permission to test the connection."
 msgstr ""
 
-#: includes/class-vexpay-gateway.php:490
+#: includes/class-vexpay-gateway.php:497
 msgid "Enter an API key (or save one first), then try again."
 msgstr ""
 
-#: includes/class-vexpay-gateway.php:503
+#: includes/class-vexpay-gateway.php:510
 msgid "API key rejected (unauthorized). Confirm the key matches Sandbox on/off and is active in the VEXPay dashboard."
 msgstr ""
 
-#: includes/class-vexpay-gateway.php:598
-#: includes/class-vexpay-gateway.php:2524
+#: includes/class-vexpay-gateway.php:607
+#: includes/class-vexpay-gateway.php:2567
 #: assets/js/blocks.js:523
 msgid "Débito inmediato"
 msgstr ""
 
-#: includes/class-vexpay-gateway.php:604
-#: includes/class-vexpay-gateway.php:2021
-#: includes/class-vexpay-gateway.php:2247
-#: assets/js/blocks.js:554
-msgid "SANDBOX"
-msgstr ""
-
-#: includes/class-vexpay-gateway.php:605
-#: includes/class-vexpay-gateway.php:2022
-#: includes/class-vexpay-gateway.php:2248
+#: includes/class-vexpay-gateway.php:614
+#: includes/class-vexpay-gateway.php:2049
+#: includes/class-vexpay-gateway.php:2291
 #: assets/js/blocks.js:556
 msgid "it's giving demo energy. No real money moves here — practice all you want."
 msgstr ""
 
-#: includes/class-vexpay-gateway.php:610
-#: includes/class-vexpay-gateway.php:1936
-#: includes/class-vexpay-gateway.php:2066
+#: includes/class-vexpay-gateway.php:619
+#: includes/class-vexpay-gateway.php:1963
+#: includes/class-vexpay-gateway.php:2110
 #: assets/js/blocks.js:536
 #: assets/js/blocks.js:568
 msgid "Your details"
 msgstr ""
 
-#: includes/class-vexpay-gateway.php:611
+#: includes/class-vexpay-gateway.php:620
 #: assets/js/blocks.js:583
 msgid "Who’s paying? Drop your cédula, phone, and bank — next you’ll send the OTP from your bank."
 msgstr ""
 
-#. translators: %s: VES amount
-#: includes/class-vexpay-gateway.php:620
-#: includes/class-vexpay-gateway.php:1830
-msgid "Bs. %s"
-msgstr ""
-
-#. translators: %s: BCV FX rate
-#: includes/class-vexpay-gateway.php:621
-#: includes/class-vexpay-gateway.php:1843
-msgid "BCV %s"
-msgstr ""
-
-#: includes/class-vexpay-gateway.php:638
-#: includes/class-vexpay-gateway.php:2259
+#: includes/class-vexpay-gateway.php:647
+#: includes/class-vexpay-gateway.php:2302
 #: assets/js/blocks.js:624
 msgid "Saved accounts"
 msgstr ""
 
-#: includes/class-vexpay-gateway.php:640
-#: includes/class-vexpay-gateway.php:2261
+#: includes/class-vexpay-gateway.php:649
+#: includes/class-vexpay-gateway.php:2304
 #: assets/js/blocks.js:635
 msgid "+ Use another"
 msgstr ""
 
-#: includes/class-vexpay-gateway.php:643
-#: includes/class-vexpay-gateway.php:2264
+#: includes/class-vexpay-gateway.php:652
+#: includes/class-vexpay-gateway.php:2307
 #: assets/js/blocks.js:643
 msgid "Saved payer accounts"
 msgstr ""
 
-#: includes/class-vexpay-gateway.php:657
-#: includes/class-vexpay-gateway.php:2278
+#: includes/class-vexpay-gateway.php:666
+#: includes/class-vexpay-gateway.php:2321
 #: assets/js/blocks.js:742
 msgid "Cédula / RIF"
 msgstr ""
 
-#: includes/class-vexpay-gateway.php:659
-#: includes/class-vexpay-gateway.php:2280
-#: assets/js/blocks.js:756
-msgid "Document type"
-msgstr ""
-
-#: includes/class-vexpay-gateway.php:671
-#: includes/class-vexpay-gateway.php:2292
-#: assets/js/blocks.js:775
-msgid "Document number"
-msgstr ""
-
-#: includes/class-vexpay-gateway.php:676
-#: includes/class-vexpay-gateway.php:2093
-#: includes/class-vexpay-gateway.php:2297
+#: includes/class-vexpay-gateway.php:685
+#: includes/class-vexpay-gateway.php:2137
+#: includes/class-vexpay-gateway.php:2340
 #: assets/js/blocks.js:785
 msgid "Phone"
 msgstr ""
 
-#: includes/class-vexpay-gateway.php:678
-#: includes/class-vexpay-gateway.php:2299
+#: includes/class-vexpay-gateway.php:687
+#: includes/class-vexpay-gateway.php:2342
 #: assets/js/blocks.js:799
 msgid "Phone prefix"
 msgstr ""
 
-#: includes/class-vexpay-gateway.php:690
-#: includes/class-vexpay-gateway.php:2311
+#: includes/class-vexpay-gateway.php:699
+#: includes/class-vexpay-gateway.php:2354
 #: assets/js/blocks.js:819
 msgid "Phone number"
 msgstr ""
 
-#: includes/class-vexpay-gateway.php:695
-#: includes/class-vexpay-gateway.php:2077
-#: includes/class-vexpay-gateway.php:2316
+#: includes/class-vexpay-gateway.php:704
+#: includes/class-vexpay-gateway.php:2121
+#: includes/class-vexpay-gateway.php:2359
 #: assets/js/blocks.js:829
 msgid "Bank"
 msgstr ""
 
-#: includes/class-vexpay-gateway.php:700
-#: includes/class-vexpay-gateway.php:2321
-#: includes/class-vexpay-plugin.php:182
+#: includes/class-vexpay-gateway.php:709
+#: includes/class-vexpay-gateway.php:2364
+#: includes/class-vexpay-plugin.php:211
 #: assets/js/blocks.js:222
 msgid "Select your bank"
 msgstr ""
 
-#: includes/class-vexpay-gateway.php:732
-#: includes/class-vexpay-gateway.php:1917
-#: assets/js/blocks.js:848
-msgid "Secured by VEXPay"
-msgstr ""
-
-#: includes/class-vexpay-gateway.php:783
+#: includes/class-vexpay-gateway.php:792
 msgid "Enter a valid cédula/RIF (e.g. V12345678)."
 msgstr ""
 
-#: includes/class-vexpay-gateway.php:787
+#: includes/class-vexpay-gateway.php:796
 msgid "Enter a valid Venezuelan mobile phone."
 msgstr ""
 
-#: includes/class-vexpay-gateway.php:791
+#: includes/class-vexpay-gateway.php:800
 msgid "Select your bank."
 msgstr ""
 
-#: includes/class-vexpay-gateway.php:1027
-#: includes/class-vexpay-plugin.php:180
+#: includes/class-vexpay-gateway.php:1036
+#: includes/class-vexpay-plugin.php:209
 #: assets/js/blocks.js:717
 msgid "Remove saved account"
 msgstr ""
 
-#: includes/class-vexpay-gateway.php:1146
+#: includes/class-vexpay-gateway.php:1158
 msgid "Invalid account."
 msgstr ""
 
-#: includes/class-vexpay-gateway.php:1153
+#: includes/class-vexpay-gateway.php:1165
 msgid "Account not found."
 msgstr ""
 
-#: includes/class-vexpay-gateway.php:1291
-#: includes/class-vexpay-gateway.php:2374
-#: includes/class-vexpay-gateway.php:2570
-#: includes/class-vexpay-gateway.php:2693
-#: includes/class-vexpay-gateway.php:2697
-msgid "Order not found."
-msgstr ""
-
-#: includes/class-vexpay-gateway.php:1300
+#: includes/class-vexpay-gateway.php:1312
 msgid "Invalid payment details."
 msgstr ""
 
-#: includes/class-vexpay-gateway.php:1320
+#: includes/class-vexpay-gateway.php:1332
 msgid "Could not get a VES amount from VEXPay FX quote."
 msgstr ""
 
-#: includes/class-vexpay-gateway.php:1335
+#: includes/class-vexpay-gateway.php:1355
 msgid "VEXPay débito ready — waiting for customer to request bank OTP."
 msgstr ""
 
-#: includes/class-vexpay-gateway.php:1531
-#: includes/class-vexpay-gateway.php:1646
+#: includes/class-vexpay-gateway.php:1551
+#: includes/class-vexpay-gateway.php:1666
 msgid "Invalid order."
 msgstr ""
 
-#: includes/class-vexpay-gateway.php:1535
-#: includes/class-vexpay-gateway.php:1650
+#: includes/class-vexpay-gateway.php:1555
+#: includes/class-vexpay-gateway.php:1670
 msgid "This order is not a VEXPay payment."
 msgstr ""
 
-#: includes/class-vexpay-gateway.php:1544
-#: includes/class-vexpay-gateway.php:1660
+#: includes/class-vexpay-gateway.php:1564
+#: includes/class-vexpay-gateway.php:1680
 msgid "You are not allowed to pay for this order."
 msgstr ""
 
-#: includes/class-vexpay-gateway.php:1588
+#: includes/class-vexpay-gateway.php:1608
 msgid "Customer returned to checkout from the VEXPay OTP page."
 msgstr ""
 
 #. translators: %s: site name
-#: includes/class-vexpay-gateway.php:1708
+#: includes/class-vexpay-gateway.php:1734
 msgid "Confirm payment — %s"
 msgstr ""
 
-#: includes/class-vexpay-gateway.php:1791
+#: includes/class-vexpay-gateway.php:1815
 msgid "Back to checkout"
 msgstr ""
 
-#. translators: %s: order number
-#: includes/class-vexpay-gateway.php:1808
-#: includes/class-vexpay-helpers.php:1056
-msgid "Order #%s"
-msgstr ""
-
-#: includes/class-vexpay-gateway.php:1855
+#: includes/class-vexpay-gateway.php:1879
 msgid "View breakdown"
 msgstr ""
 
 #. translators: 1: product name, 2: quantity
-#: includes/class-vexpay-gateway.php:1864
+#: includes/class-vexpay-gateway.php:1888
 msgid "%1$s × %2$d"
 msgstr ""
 
-#. translators: %s: BCV FX rate with full precision
-#: includes/class-vexpay-gateway.php:1888
-msgid "Exact BCV %s"
+#: includes/class-vexpay-gateway.php:1908
+msgid "Subtotal"
 msgstr ""
 
-#: includes/class-vexpay-gateway.php:1937
+#: includes/class-vexpay-gateway.php:1964
 #: assets/js/blocks.js:546
 msgid "OTP code"
 msgstr ""
 
-#: includes/class-vexpay-gateway.php:1939
+#: includes/class-vexpay-gateway.php:1966
 #: assets/js/blocks.js:528
 msgid "Payment steps"
 msgstr ""
 
-#: includes/class-vexpay-gateway.php:1990
+#: includes/class-vexpay-gateway.php:2017
 msgid "This order is already paid."
 msgstr ""
 
-#: includes/class-vexpay-gateway.php:2029
+#: includes/class-vexpay-gateway.php:2056
 msgid "Send your OTP code"
 msgstr ""
 
-#: includes/class-vexpay-gateway.php:2031
+#: includes/class-vexpay-gateway.php:2058
 msgid "Tap send — sandbox drops a rotating code in the VEXPay Portal for you to paste here next."
 msgstr ""
 
-#: includes/class-vexpay-gateway.php:2033
+#: includes/class-vexpay-gateway.php:2060
 msgid "Tap send and your bank texts the OTP to the phone below."
 msgstr ""
 
-#: includes/class-vexpay-gateway.php:2036
+#: includes/class-vexpay-gateway.php:2063
 msgid "Enter your OTP code"
 msgstr ""
 
-#: includes/class-vexpay-gateway.php:2038
+#: includes/class-vexpay-gateway.php:2065
 msgid "Sandbox mode — snag the rotating code from the VEXPay Portal and paste it here."
 msgstr ""
 
-#: includes/class-vexpay-gateway.php:2040
+#: includes/class-vexpay-gateway.php:2067
 msgid "Your bank just texted a code — drop it in below and you’re good."
 msgstr ""
 
-#: includes/class-vexpay-gateway.php:2060
+#: includes/class-vexpay-gateway.php:2103
 msgid "Hide"
 msgstr ""
 
-#: includes/class-vexpay-gateway.php:2061
+#: includes/class-vexpay-gateway.php:2104
+#: includes/class-vexpay-gateway.php:2105
 msgid "Edit"
 msgstr ""
 
-#: includes/class-vexpay-gateway.php:2068
-#: includes/class-vexpay-gateway.php:2101
-#: includes/class-vexpay-gateway.php:2253
+#: includes/class-vexpay-gateway.php:2112
+#: includes/class-vexpay-gateway.php:2145
+#: includes/class-vexpay-gateway.php:2296
 msgid "Change account"
 msgstr ""
 
-#: includes/class-vexpay-gateway.php:2073
+#: includes/class-vexpay-gateway.php:2117
 msgid "Cédula"
 msgstr ""
 
-#: includes/class-vexpay-gateway.php:2115
+#: includes/class-vexpay-gateway.php:2159
 msgid "Send OTP code"
 msgstr ""
 
-#: includes/class-vexpay-gateway.php:2118
+#: includes/class-vexpay-gateway.php:2162
 msgid "Sandbox: no bank SMS — copy the rotating code from VEXPay Portal → Sandbox."
 msgstr ""
 
-#: includes/class-vexpay-gateway.php:2120
+#: includes/class-vexpay-gateway.php:2164
 msgid "We’ll text the code, then you can enter it on the next step."
 msgstr ""
 
-#: includes/class-vexpay-gateway.php:2137
+#: includes/class-vexpay-gateway.php:2181
 msgid "Your code"
 msgstr ""
 
 #. translators: %d: digit position 1–8
-#: includes/class-vexpay-gateway.php:2147
+#: includes/class-vexpay-gateway.php:2190
 msgid "Digit %d"
 msgstr ""
 
-#: includes/class-vexpay-gateway.php:2170
+#: includes/class-vexpay-gateway.php:2194
 msgid "6–8 digits · paste works too"
 msgstr ""
 
-#: includes/class-vexpay-gateway.php:2170
+#: includes/class-vexpay-gateway.php:2195
 msgid "Code may arrive by SMS or notification — check your bank app if needed."
 msgstr ""
 
-#: includes/class-vexpay-gateway.php:2185
+#: includes/class-vexpay-gateway.php:2209
 msgid "Didn’t get it? Resend code"
 msgstr ""
 
 #. translators: %d: seconds remaining
-#: includes/class-vexpay-gateway.php:2179
-#: includes/class-vexpay-gateway.php:2185
+#: includes/class-vexpay-gateway.php:2221
+#: includes/class-vexpay-gateway.php:2227
 msgid "Hang tight — you can resend in %d sec."
 msgstr ""
 
-#: includes/class-vexpay-gateway.php:2197
-msgid "Encrypted"
-msgstr ""
-
-#: includes/class-vexpay-gateway.php:2201
+#: includes/class-vexpay-gateway.php:2237
 msgid "Confirm payment"
 msgstr ""
 
-#: includes/class-vexpay-gateway.php:2254
+#: includes/class-vexpay-gateway.php:2242
+msgid "Encrypted"
+msgstr ""
+
+#: includes/class-vexpay-gateway.php:2297
 msgid "Update who is paying. We’ll reset the OTP step so you can send a fresh code."
 msgstr ""
 
-#: includes/class-vexpay-gateway.php:2351
+#: includes/class-vexpay-gateway.php:2394
 msgid "Save & continue"
 msgstr ""
 
-#: includes/class-vexpay-gateway.php:2354
+#: includes/class-vexpay-gateway.php:2397
 msgid "Back to OTP"
 msgstr ""
 
-#: includes/class-vexpay-gateway.php:2369
+#: includes/class-vexpay-gateway.php:2412
 msgid "Invalid change request."
 msgstr ""
 
-#: includes/class-vexpay-gateway.php:2378
+#: includes/class-vexpay-gateway.php:2421
 msgid "This order can no longer change the paying account."
 msgstr ""
 
-#: includes/class-vexpay-gateway.php:2389
+#: includes/class-vexpay-gateway.php:2432
 msgid "Enter a valid cédula/RIF, phone, and bank."
 msgstr ""
 
 #. translators: 1: debtor id, 2: phone, 3: bank code
-#: includes/class-vexpay-gateway.php:2402
+#: includes/class-vexpay-gateway.php:2445
 msgid "Customer changed the VEXPay paying account to %1$s / %2$s / bank %3$s. OTP step reset."
 msgstr ""
 
-#: includes/class-vexpay-gateway.php:2420
+#: includes/class-vexpay-gateway.php:2463
 msgid "Account updated — send a new OTP when you’re ready."
 msgstr ""
 
-#: includes/class-vexpay-gateway.php:2493
-#: includes/class-vexpay-gateway.php:2514
+#: includes/class-vexpay-gateway.php:2536
+#: includes/class-vexpay-gateway.php:2557
 msgid "Paid via VEXPay"
 msgstr ""
 
-#: includes/class-vexpay-gateway.php:2494
+#: includes/class-vexpay-gateway.php:2537
 msgid "Your Débito inmediato payment was successful."
 msgstr ""
 
-#: includes/class-vexpay-gateway.php:2497
+#: includes/class-vexpay-gateway.php:2540
 msgid "Payment processing"
 msgstr ""
 
-#: includes/class-vexpay-gateway.php:2498
+#: includes/class-vexpay-gateway.php:2541
 msgid "VEXPay is waiting for the bank to confirm your Débito inmediato. This page will stay up to date once settlement finishes."
 msgstr ""
 
-#: includes/class-vexpay-gateway.php:2501
+#: includes/class-vexpay-gateway.php:2544
 msgid "Finish paying with VEXPay"
 msgstr ""
 
-#: includes/class-vexpay-gateway.php:2502
+#: includes/class-vexpay-gateway.php:2545
 msgid "Your order is ready — enter the bank OTP to complete Débito inmediato."
 msgstr ""
 
-#: includes/class-vexpay-gateway.php:2506
+#: includes/class-vexpay-gateway.php:2549
 msgid "Payment failed"
 msgstr ""
 
-#: includes/class-vexpay-gateway.php:2507
+#: includes/class-vexpay-gateway.php:2550
 msgid "The VEXPay Débito inmediato payment did not go through. You can try again from the order or contact the store."
 msgstr ""
 
-#: includes/class-vexpay-gateway.php:2510
+#: includes/class-vexpay-gateway.php:2553
 msgid "Payment reversed"
 msgstr ""
 
-#: includes/class-vexpay-gateway.php:2511
+#: includes/class-vexpay-gateway.php:2554
 msgid "This VEXPay payment was reversed."
 msgstr ""
 
-#: includes/class-vexpay-gateway.php:2515
+#: includes/class-vexpay-gateway.php:2558
 msgid "Débito inmediato through VEXPay."
 msgstr ""
 
-#: includes/class-vexpay-gateway.php:2521
+#: includes/class-vexpay-gateway.php:2564
 msgid "VEXPay payment"
 msgstr ""
 
-#: includes/class-vexpay-gateway.php:2532
+#: includes/class-vexpay-gateway.php:2575
 msgid "Enter OTP code"
 msgstr ""
 
-#: includes/class-vexpay-gateway.php:2541
+#: includes/class-vexpay-gateway.php:2584
 msgid "Transaction ID"
 msgstr ""
 
-#: includes/class-vexpay-gateway.php:2547
+#: includes/class-vexpay-gateway.php:2590
+#: includes/class-vexpay-marketplace-admin.php:462
 msgid "Reference"
 msgstr ""
 
-#: includes/class-vexpay-gateway.php:2565
+#: includes/class-vexpay-gateway.php:2608
 msgid "Invalid OTP request."
 msgstr ""
 
-#: includes/class-vexpay-gateway.php:2578
-#: includes/class-vexpay-gateway.php:2619
-#: includes/class-vexpay-gateway.php:2657
+#: includes/class-vexpay-gateway.php:2621
+#: includes/class-vexpay-gateway.php:2668
+#: includes/class-vexpay-gateway.php:2706
 msgid "That code didn’t work. Try again or resend."
 msgstr ""
 
-#: includes/class-vexpay-gateway.php:2596
-#: includes/class-vexpay-gateway.php:2748
+#: includes/class-vexpay-gateway.php:2639
+#: includes/class-vexpay-gateway.php:2834
 msgid "Missing payment details — start checkout again."
 msgstr ""
 
-#: includes/class-vexpay-gateway.php:2649
+#: includes/class-vexpay-gateway.php:2698
 msgid "Payment is processing — hang tight while the bank confirms."
 msgstr ""
 
-#: includes/class-vexpay-gateway.php:2688
+#: includes/class-vexpay-gateway.php:2774
 msgid "Invalid resend request."
 msgstr ""
 
-#: includes/class-vexpay-gateway.php:2701
+#: includes/class-vexpay-gateway.php:2787
 msgid "This order is not waiting for an OTP."
 msgstr ""
 
 #. translators: %d: seconds remaining
-#: includes/class-vexpay-gateway.php:2714
+#: includes/class-vexpay-gateway.php:2800
 msgid "Easy — wait %d seconds before requesting another code."
 msgstr ""
 
-#: includes/class-vexpay-gateway.php:2828
+#: includes/class-vexpay-gateway.php:2914
 msgid "Customer requested VEXPay débito OTP."
 msgstr ""
 
-#: includes/class-vexpay-gateway.php:2829
+#: includes/class-vexpay-gateway.php:2915
 msgid "Customer requested a new VEXPay débito OTP."
 msgstr ""
 
-#: includes/class-vexpay-gateway.php:2835
+#: includes/class-vexpay-gateway.php:2921
 msgid "Sandbox OTP ready — copy the rotating code from VEXPay Portal → Sandbox (no SMS on Test twin keys)."
 msgstr ""
 
-#: includes/class-vexpay-gateway.php:2836
+#: includes/class-vexpay-gateway.php:2922
 msgid "Fresh sandbox OTP ready — copy the current code from VEXPay Portal → Sandbox."
 msgstr ""
 
-#: includes/class-vexpay-gateway.php:2839
+#: includes/class-vexpay-gateway.php:2925
 msgid "Code sent — check your texts."
 msgstr ""
 
-#: includes/class-vexpay-gateway.php:2840
+#: includes/class-vexpay-gateway.php:2926
 msgid "Fresh code sent — check your texts."
 msgstr ""
 
 #. translators: %s: payment id
-#: includes/class-vexpay-gateway.php:2940
+#: includes/class-vexpay-gateway.php:3031
 msgid "VEXPay débito completed (%s)."
 msgstr ""
 
-#: includes/class-vexpay-gateway.php:2950
+#: includes/class-vexpay-gateway.php:3041
 msgid "VEXPay payment reversed."
 msgstr ""
 
-#: includes/class-vexpay-gateway.php:2953
+#: includes/class-vexpay-gateway.php:3044
 msgid "VEXPay payment pending."
 msgstr ""
 
-#: includes/class-vexpay-gateway.php:2971
+#: includes/class-vexpay-gateway.php:3062
 msgid "Automatic refunds are not available for Débito inmediato yet. Handle the reversal in VEXPay / bank ops."
 msgstr ""
 
+#: includes/class-vexpay-helpers.php:347
+msgid "Crédito"
+msgstr ""
+
+#: includes/class-vexpay-helpers.php:348
+msgid "Débito · Ahorro"
+msgstr ""
+
+#: includes/class-vexpay-helpers.php:349
+msgid "Débito · Corriente"
+msgstr ""
+
 #. translators: %s: API/business code
-#: includes/class-vexpay-helpers.php:982
+#: includes/class-vexpay-helpers.php:1106
 msgid "OTP request was not accepted (code %s)."
 msgstr ""
 
-#: includes/class-vexpay-helpers.php:986
+#: includes/class-vexpay-helpers.php:1110
 msgid "OTP request was not accepted."
 msgstr ""
 
 #. translators: 1: bank count 2: BCV rate
-#: includes/class-vexpay-helpers.php:1085
+#: includes/class-vexpay-helpers.php:1209
 msgid "Connected to VEXPay. API key is valid. %1$d banks available; BCV rate %2$s."
 msgstr ""
 
-#: includes/class-vexpay-plugin.php:79
-#: includes/class-vexpay-plugin.php:90
-#: includes/class-vexpay-plugin.php:101
-#: includes/class-vexpay-plugin.php:112
-#: includes/class-vexpay-plugin.php:123
-#: includes/class-vexpay-plugin.php:146
-#: includes/class-vexpay-plugin.php:160
+#. translators: 1: amount in bolívares 2: payment id
+#: includes/class-vexpay-helpers.php:1300
+msgid "VEX Pay Pago Móvil completed: Bs %1$s (%2$s)."
+msgstr ""
+
+#. translators: %s: bank references, comma separated
+#: includes/class-vexpay-helpers.php:1306
+#: includes/class-vexpay-helpers.php:1414
+msgid "References: %s."
+msgstr ""
+
+#. translators: 1: amount received 2: amount missing
+#: includes/class-vexpay-helpers.php:1335
+msgid "VEX Pay Pago Móvil in progress: received Bs %1$s, missing Bs %2$s. The buyer can send the rest from their bank app."
+msgstr ""
+
+#. translators: %s: date and time
+#: includes/class-vexpay-helpers.php:1341
+msgid "Open until %s."
+msgstr ""
+
+#. translators: %s: amount in bolívares
+#: includes/class-vexpay-helpers.php:1358
+msgid "VEX Pay Pago Móvil: the buyer asked for the Bs %s they sent back and will not finish this payment. Approve or decline the refund in your VEX Pay portal (Devoluciones); do not ship this order."
+msgstr ""
+
+#. translators: %s: amount in bolívares
+#: includes/class-vexpay-helpers.php:1369
+msgid "VEX Pay Pago Móvil expired before the full amount arrived. VEX Pay support refunds the Bs %s the buyer sent; do not ship this order."
+msgstr ""
+
+#. translators: 1: refund amount 2: bank fees
+#: includes/class-vexpay-helpers.php:1403
+msgid "VEX Pay refund requested by the buyer: Bs %1$s (bank fees Bs %2$s deducted). Approve or decline it in your VEX Pay portal (Devoluciones)."
+msgstr ""
+
+#. translators: %s: refund amount
+#: includes/class-vexpay-helpers.php:1407
+msgid "VEX Pay refund approved: sending Bs %s to the buyer."
+msgstr ""
+
+#. translators: %s: refund amount
+#: includes/class-vexpay-helpers.php:1411
+msgid "VEX Pay refund sent: Bs %s back to the buyer."
+msgstr ""
+
+#: includes/class-vexpay-helpers.php:1418
+msgid "VEX Pay refund declined by the seller. VEX Pay support will contact the buyer."
+msgstr ""
+
+#. translators: %s: seller note
+#: includes/class-vexpay-helpers.php:1421
+msgid "Note: %s"
+msgstr ""
+
+#: includes/class-vexpay-helpers.php:1426
+msgid "VEX Pay refund under review by VEX Pay support; they will send it and contact the buyer."
+msgstr ""
+
+#. translators: %s: merchant id
+#: includes/class-vexpay-marketplace-admin.php:75
+msgid "%s (not active in VEX Pay)"
+msgstr ""
+
+#. translators: %s: API error
+#: includes/class-vexpay-marketplace-admin.php:107
+msgid "Could not load comercios from VEX Pay: %s"
+msgstr ""
+
+#: includes/class-vexpay-marketplace-admin.php:113
+msgid "Refresh comercio list"
+msgstr ""
+
+#: includes/class-vexpay-marketplace-admin.php:127
+msgid "— Marketplace (no comercio) —"
+msgstr ""
+
+#: includes/class-vexpay-marketplace-admin.php:133
+#: includes/class-vexpay-marketplace-admin.php:183
+msgid "Comercio (VEX Pay)"
+msgstr ""
+
+#: includes/class-vexpay-marketplace-admin.php:137
+msgid "The VEX Pay comercio that receives this product's share of each payment. Variations can override it."
+msgstr ""
+
+#: includes/class-vexpay-marketplace-admin.php:177
+msgid "— Same as product —"
+msgstr ""
+
+#: includes/class-vexpay-marketplace-admin.php:243
+msgid "You are not allowed to do this."
+msgstr ""
+
+#: includes/class-vexpay-marketplace-admin.php:268
+msgid "VEX Pay comercio list refreshed."
+msgstr ""
+
+#: includes/class-vexpay-marketplace-admin.php:270
+msgid "Could not refresh the VEX Pay comercio list. Check the API key and the debug log."
+msgstr ""
+
+#: includes/class-vexpay-marketplace-admin.php:302
+msgid "VEX Pay split"
+msgstr ""
+
+#: includes/class-vexpay-marketplace-admin.php:455
+msgid "No split on this order."
+msgstr ""
+
+#: includes/class-vexpay-marketplace-admin.php:460
+msgid "Comercio"
+msgstr ""
+
+#: includes/class-vexpay-marketplace-admin.php:461
+msgid "Share"
+msgstr ""
+
+#: includes/class-vexpay-marketplace-admin.php:463
+msgid "Commission"
+msgstr ""
+
+#: includes/class-vexpay-marketplace-admin.php:464
+msgid "VEX Pay fee"
+msgstr ""
+
+#: includes/class-vexpay-marketplace-admin.php:465
+msgid "Net"
+msgstr ""
+
+#: includes/class-vexpay-marketplace-admin.php:495
+msgid "Marketplace (shipping, fees, unmapped items, rounding)"
+msgstr ""
+
+#: includes/class-vexpay-marketplace-admin.php:503
+msgid "Commission, VEX Pay fee and net appear once VEX Pay reports the payment."
+msgstr ""
+
+#: includes/class-vexpay-marketplace.php:95
+msgid "Este pedido no se puede pagar en este momento. Intenta de nuevo o contacta a la tienda."
+msgstr ""
+
+#. translators: 1: comercio count 2: maximum
+#: includes/class-vexpay-marketplace.php:405
+msgid "The order has %1$d comercios; VEX Pay splits a payment between at most %2$d."
+msgstr ""
+
+#: includes/class-vexpay-marketplace.php:414
+msgid "Payment amount must be positive to split it."
+msgstr ""
+
+#: includes/class-vexpay-marketplace.php:427
+msgid "Missing VES quote to convert the split."
+msgstr ""
+
+#: includes/class-vexpay-marketplace.php:463
+msgid "Splits must be a list."
+msgstr ""
+
+#. translators: %d: maximum
+#: includes/class-vexpay-marketplace.php:528
+msgid "VEX Pay splits a payment between at most %d comercios."
+msgstr ""
+
+#. translators: 1: payment method 2: API / validation detail 3: comercio list
+#: includes/class-vexpay-marketplace.php:707
+msgid "VEX Pay split refused (%1$s): %2$s. Comercios: %3$s. No payment was taken, and the payment was not retried without splits."
+msgstr ""
+
+#: includes/class-vexpay-marketplace.php:709
+msgid "unknown reason"
+msgstr ""
+
+#: includes/class-vexpay-marketplace.php:710
+msgid "none"
+msgstr ""
+
+#: includes/class-vexpay-marketplace.php:948
+msgid "external_ref (your comercio id) is required."
+msgstr ""
+
+#: includes/class-vexpay-marketplace.php:985
+#: includes/class-vexpay-marketplace.php:1004
+msgid "VEX Pay did not return a merchant id."
+msgstr ""
+
+#: includes/class-vexpay-plugin.php:80
+#: includes/class-vexpay-plugin.php:91
+#: includes/class-vexpay-plugin.php:102
+#: includes/class-vexpay-plugin.php:113
+#: includes/class-vexpay-plugin.php:124
+#: includes/class-vexpay-plugin.php:150
+#: includes/class-vexpay-plugin.php:189
 msgid "VEXPay gateway is not available."
 msgstr ""
 
-#: includes/class-vexpay-plugin.php:181
+#: includes/class-vexpay-plugin.php:210
 #: assets/js/blocks.js:403
 msgid "Could not remove saved account."
 msgstr ""
@@ -706,7 +1200,7 @@ msgstr ""
 msgid "Every minute (VEXPay settlement poll)"
 msgstr ""
 
-#: includes/class-vexpay-poller.php:359
+#: includes/class-vexpay-poller.php:363
 msgid "Missing payment id and external ref for settlement poll."
 msgstr ""
 
@@ -718,8 +1212,25 @@ msgstr ""
 msgid "Invalid JSON"
 msgstr ""
 
-#: vexpay-gateway-for-woocommerce.php:78
+#: woo-vexpay-gateway.php:84
 msgid "VEXPay Gateway requires WooCommerce to be installed and active."
+msgstr ""
+
+#: assets/js/blocks-pago-movil.js:58
+msgid "VEX Pay · Pago Móvil"
+msgstr ""
+
+#: assets/js/blocks-usdt.js:58
+msgid "VEXPay · USDT"
+msgstr ""
+
+#: assets/js/blocks-vpos.js:105
+#: assets/js/blocks.js:449
+msgid "Enter a valid cédula/RIF number (6–9 digits)."
+msgstr ""
+
+#: assets/js/blocks-vpos.js:295
+msgid "VEXPay · Tarjeta"
 msgstr ""
 
 #: assets/js/blocks.js:424
@@ -728,10 +1239,6 @@ msgstr ""
 
 #: assets/js/blocks.js:439
 msgid "Enter cédula/RIF, phone, and bank for VEXPay."
-msgstr ""
-
-#: assets/js/blocks.js:449
-msgid "Enter a valid cédula/RIF number (6–9 digits)."
 msgstr ""
 
 #: assets/js/blocks.js:459
@@ -756,45 +1263,4 @@ msgstr ""
 
 #: assets/js/blocks.js:872
 msgid "VEXPay · Débito inmediato"
-msgstr ""
-
-msgid "Pago Móvil (VEX Pay)"
-msgstr ""
-
-msgid "Pago Móvil"
-msgstr ""
-
-msgid "Pago Móvil is not available right now. Please choose another payment method."
-msgstr ""
-
-msgid "Awaiting Pago Móvil (VEX Pay hosted checkout)."
-msgstr ""
-
-#, php-format
-msgid "VEX Pay Pago Móvil completed: Bs %1$s (%2$s)."
-msgstr ""
-
-#, php-format
-msgid "References: %s."
-msgstr ""
-
-#, php-format
-msgid "VEX Pay Pago Móvil in progress: received Bs %1$s, missing Bs %2$s. The buyer can send the rest from their bank app."
-msgstr ""
-
-#, php-format
-msgid "Open until %s."
-msgstr ""
-
-#, php-format
-msgid "VEX Pay Pago Móvil expired before the full amount arrived. VEX Pay support refunds the Bs %s the buyer sent; do not ship this order."
-msgstr ""
-
-msgid "Automatic refunds are not available for Pago Móvil. Ask VEX Pay support to refund the buyer."
-msgstr ""
-
-msgid "VEX Pay — Pago Móvil"
-msgstr ""
-
-msgid "Enable VEX Pay Pago Móvil"
 msgstr ""
