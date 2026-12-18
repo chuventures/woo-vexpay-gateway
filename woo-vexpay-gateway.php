@@ -1,7 +1,7 @@
 <?php
 /**
  * Plugin Name:       VEXPay Gateway for WooCommerce
- * Plugin URI:        https://vexpay.app/?utm_source=wp-plugins&utm_campaign=plugin-uri&utm_medium=wp-dash
+ * Plugin URI:        https://vexpay.app/woocommerce-venezuela?utm_source=wp-plugins&utm_campaign=plugin-uri&utm_medium=wp-dash
  * Description:       Accept Venezuela Débito inmediato, Pago Móvil, card (VPOS) and USDT payments via VEXPay.
  * Version:           1.6.0
  * Requires at least: 6.0

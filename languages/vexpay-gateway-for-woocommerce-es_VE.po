@@ -21,8 +21,8 @@ msgid "VEXPay Gateway for WooCommerce"
 msgstr "Pasarela VEXPay para WooCommerce"
 
 #. Plugin URI of the plugin
-msgid "https://vexpay.app/?utm_source=wp-plugins&utm_campaign=plugin-uri&utm_medium=wp-dash"
-msgstr "https://vexpay.app/?utm_source=wp-plugins&utm_campaign=plugin-uri&utm_medium=wp-dash"
+msgid "https://vexpay.app/woocommerce-venezuela?utm_source=wp-plugins&utm_campaign=plugin-uri&utm_medium=wp-dash"
+msgstr "https://vexpay.app/woocommerce-venezuela?utm_source=wp-plugins&utm_campaign=plugin-uri&utm_medium=wp-dash"
 
 #. Description of the plugin
 msgid "Accept Venezuela Débito inmediato payments via VEXPay."

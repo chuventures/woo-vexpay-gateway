@@ -156,6 +156,7 @@ Google Fonts: [Google Fonts Terms of Service](https://developers.google.com/font
 * Fix: A reversal of a payment that never completed no longer marks the order Refunded.
 * Fix: A failed USDT try while the buyer's checkout is still open no longer fails the order: the buyer can still pay. The order fails when the checkout expires.
 * Dev: `composer test` runs every case of the VEX Pay store-plugin contract 1.1.0.
+* Tweak: The plugin URI points to the WooCommerce page on vexpay.app.
 
 = 1.5.1 =
 * Tweak: The translation template and the author and plugin URIs point to vexpay.app.
