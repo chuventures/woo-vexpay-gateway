@@ -800,3 +800,25 @@ msgstr "VEX Pay — Pago Móvil"
 
 msgid "Enable VEX Pay Pago Móvil"
 msgstr "Activar Pago Móvil de VEX Pay"
+
+msgid "Checkout language"
+msgstr "Idioma del checkout"
+
+msgid "Same as the site"
+msgstr "El mismo del sitio"
+
+msgid "Spanish"
+msgstr "Español"
+
+msgid "English"
+msgstr "Inglés"
+
+msgid "Language of the VEX Pay payment boxes, buttons and messages your buyers see. \"Same as the site\" follows the site language; any Spanish variant uses Spanish. The admin screens keep your own language."
+msgstr "Idioma de las casillas de pago, botones y mensajes de VEX Pay que ven tus compradores. «El mismo del sitio» sigue el idioma del sitio; cualquier variante de español usa español. Las pantallas de administración mantienen tu propio idioma."
+
+msgid "Your order is below the minimum amount for this payment method. Please add more to your cart or choose another payment method."
+msgstr "Tu pedido no alcanza el monto mínimo para este método de pago. Agrega más productos o elige otro método de pago."
+
+#, php-format
+msgid "The minimum for this payment method is US$%s. Please add more to your cart or choose another payment method."
+msgstr "El monto mínimo para este método de pago es US$%s. Agrega más productos o elige otro método de pago."

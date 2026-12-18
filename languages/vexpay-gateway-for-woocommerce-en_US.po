@@ -760,3 +760,24 @@ msgstr "BCV"
 msgid "VEXPay · Débito inmediato"
 msgstr "VEXPay · Débito inmediato"
 
+msgid "Checkout language"
+msgstr "Checkout language"
+
+msgid "Same as the site"
+msgstr "Same as the site"
+
+msgid "Spanish"
+msgstr "Spanish"
+
+msgid "English"
+msgstr "English"
+
+msgid "Language of the VEX Pay payment boxes, buttons and messages your buyers see. \"Same as the site\" follows the site language; any Spanish variant uses Spanish. The admin screens keep your own language."
+msgstr "Language of the VEX Pay payment boxes, buttons and messages your buyers see. \"Same as the site\" follows the site language; any Spanish variant uses Spanish. The admin screens keep your own language."
+
+msgid "Your order is below the minimum amount for this payment method. Please add more to your cart or choose another payment method."
+msgstr "Your order is below the minimum amount for this payment method. Please add more to your cart or choose another payment method."
+
+#, php-format
+msgid "The minimum for this payment method is US$%s. Please add more to your cart or choose another payment method."
+msgstr "The minimum for this payment method is US$%s. Please add more to your cart or choose another payment method."

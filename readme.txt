@@ -4,7 +4,7 @@ Tags: woocommerce, payments, venezuela, c2p, pago movil
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 8.1
-Stable tag: 1.6.0
+Stable tag: 1.6.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -149,6 +149,13 @@ Google Fonts: [Google Fonts Terms of Service](https://developers.google.com/font
 
 == Changelog ==
 
+= 1.6.1 =
+* Fix: débito inmediato orders failed with "Select your bank" even after the buyer picked one. The bank picker sat inside a paragraph, which browsers split apart, so the chosen bank never reached the order.
+* Fix: on themes that style every button (Hello Elementor and other Elementor kits), the bank picker lost its layout: uppercase text and a stray bar under the bank name.
+* Tweak: cédula, phone and bank take one row each when the payment box is wide enough, without the large gaps themes added between them.
+* New: "Checkout language" setting (Same as the site, Spanish or English). The plugin now loads its own Spanish and English translations; any Spanish site language uses Spanish. Before, most Spanish stores saw English.
+* Tweak: when an order is below your VEX Pay minimum, Pago Móvil and USDT say so (with the minimum) instead of "not available right now".
+
 = 1.6.0 =
 * Change: Webhooks follow the VEX Pay store-plugin rules every VEX Pay store plugin shares. The plugin checks the timestamped VexPay-Signature header (an event older than 5 minutes is refused, so a copied event can't be replayed) instead of the older sha256= header, and answers 200 to a payment that belongs to another integration or store, so VEX Pay doesn't retry it. Answers are JSON.
 * Fix: An underpaid Débito inmediato or Pago Móvil payment puts the order On hold with a note instead of marking it paid (USDT already did).
@@ -197,6 +204,9 @@ Google Fonts: [Google Fonts Terms of Service](https://developers.google.com/font
 * Initial release: C2P intent + OTP, webhooks, refunds, Blocks support.
 
 == Upgrade Notice ==
+
+= 1.6.1 =
+Fixes débito inmediato orders failing with "Select your bank", the bank picker layout on Elementor themes, and adds a Checkout language setting.
 
 = 1.6.0 =
 Webhooks use the timestamped VexPay-Signature header and the shared VEX Pay store-plugin rules: underpaid and paid-after-cancel orders are flagged instead of paid. No settings change.
