@@ -27,3 +27,4 @@ languages/*.po
 languages/*.mo
 languages/*.json
 logo.gif
+includes/core/.vexpay-core.json
