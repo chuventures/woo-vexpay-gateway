@@ -4,7 +4,7 @@ Tags: woocommerce, payments, venezuela, c2p, pago movil
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 8.1
-Stable tag: 1.5.1
+Stable tag: 1.6.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -149,6 +149,15 @@ Google Fonts: [Google Fonts Terms of Service](https://developers.google.com/font
 
 == Changelog ==
 
+= 1.6.0 =
+* Change: Webhooks follow the VEX Pay store-plugin rules every VEX Pay store plugin shares. The plugin checks the timestamped VexPay-Signature header (an event older than 5 minutes is refused, so a copied event can't be replayed) instead of the older sha256= header, and answers 200 to a payment that belongs to another integration or store, so VEX Pay doesn't retry it. Answers are JSON.
+* Fix: An underpaid Débito inmediato or Pago Móvil payment puts the order On hold with a note instead of marking it paid (USDT already did).
+* Fix: A payment that arrives after you cancelled the order no longer reopens it as paid; the order stays cancelled with a note to fulfil it or refund the buyer.
+* Fix: A reversal of a payment that never completed no longer marks the order Refunded.
+* Fix: A failed USDT try while the buyer's checkout is still open no longer fails the order: the buyer can still pay. The order fails when the checkout expires.
+* Dev: `composer test` runs every case of the VEX Pay store-plugin contract 1.1.0.
+* Tweak: The plugin URI points to the WooCommerce page on vexpay.app.
+
 = 1.5.1 =
 * Tweak: The translation template and the author and plugin URIs point to vexpay.app.
 * Tweak: The VEX Pay logo on the checkout and settings pages uses the current VEX Purple wordmark.
@@ -188,6 +197,9 @@ Google Fonts: [Google Fonts Terms of Service](https://developers.google.com/font
 * Initial release: C2P intent + OTP, webhooks, refunds, Blocks support.
 
 == Upgrade Notice ==
+
+= 1.6.0 =
+Webhooks use the timestamped VexPay-Signature header and the shared VEX Pay store-plugin rules: underpaid and paid-after-cancel orders are flagged instead of paid. No settings change.
 
 = 1.5.1 =
 Small update: translation template and links point to vexpay.app; current VEX Pay logo. No settings change.

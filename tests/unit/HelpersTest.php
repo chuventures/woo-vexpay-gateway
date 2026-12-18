@@ -201,16 +201,6 @@ final class HelpersTest extends TestCase {
 		$this->assertFalse( VEXPay_Helpers::is_valid_token( 'abcdef' ) );
 	}
 
-	public function test_webhook_signature(): void {
-		$secret = 'test-secret';
-		$body   = '{"event":"payment.completed","data":{"paymentId":"abc"},"timestamp":"2026-01-01T00:00:00.000Z"}';
-		$sig    = 'sha256=' . hash_hmac( 'sha256', $body, $secret );
-
-		$this->assertTrue( VEXPay_Helpers::verify_webhook_signature( $body, $secret, $sig ) );
-		$this->assertFalse( VEXPay_Helpers::verify_webhook_signature( $body, $secret, 'sha256=deadbeef' ) );
-		$this->assertFalse( VEXPay_Helpers::verify_webhook_signature( $body, '', $sig ) );
-	}
-
 	public function test_map_payment_status(): void {
 		$this->assertSame( 'complete', VEXPay_Helpers::map_payment_status( 'COMPLETED' ) );
 		$this->assertSame( 'complete', VEXPay_Helpers::map_payment_status( 'ACCP' ) );
@@ -447,17 +437,4 @@ final class HelpersTest extends TestCase {
 		$this->assertNull( VEXPay_Helpers::normalize_card_account_type( '' ) );
 	}
 
-	public function test_forward_only_action_ignores_late_webhooks(): void {
-		// A paid order is never put back on hold or failed.
-		$this->assertSame( 'ignore', VEXPay_Helpers::forward_only_action( 'hold', true, false ) );
-		$this->assertSame( 'ignore', VEXPay_Helpers::forward_only_action( 'fail', true, false ) );
-		// A refunded order is never paid, held or failed again.
-		$this->assertSame( 'ignore', VEXPay_Helpers::forward_only_action( 'complete', false, true ) );
-		$this->assertSame( 'ignore', VEXPay_Helpers::forward_only_action( 'hold', false, true ) );
-		// Forward moves still apply.
-		$this->assertSame( 'complete', VEXPay_Helpers::forward_only_action( 'complete', false, false ) );
-		$this->assertSame( 'refund', VEXPay_Helpers::forward_only_action( 'refund', true, false ) );
-		$this->assertSame( 'fail', VEXPay_Helpers::forward_only_action( 'fail', false, false ) );
-		$this->assertSame( 'complete', VEXPay_Helpers::forward_only_action( 'complete', true, false ) );
-	}
 }

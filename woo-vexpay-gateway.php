@@ -1,9 +1,9 @@
 <?php
 /**
  * Plugin Name:       VEXPay Gateway for WooCommerce
- * Plugin URI:        https://vexpay.app/?utm_source=wp-plugins&utm_campaign=plugin-uri&utm_medium=wp-dash
+ * Plugin URI:        https://vexpay.app/woocommerce-venezuela?utm_source=wp-plugins&utm_campaign=plugin-uri&utm_medium=wp-dash
  * Description:       Accept Venezuela Débito inmediato, Pago Móvil, card (VPOS) and USDT payments via VEXPay.
- * Version:           1.5.1
+ * Version:           1.6.0
  * Requires at least: 6.0
  * Requires PHP:      8.1
  * Requires Plugins:  woocommerce
@@ -21,7 +21,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'VEXPAY_GATEWAY_VERSION', '1.5.1' );
+define( 'VEXPAY_GATEWAY_VERSION', '1.6.0' );
 define( 'VEXPAY_GATEWAY_FILE', __FILE__ );
 define( 'VEXPAY_GATEWAY_PATH', plugin_dir_path( __FILE__ ) );
 define( 'VEXPAY_GATEWAY_URL', plugin_dir_url( __FILE__ ) );
@@ -94,6 +94,11 @@ add_action(
 		require_once VEXPAY_GATEWAY_PATH . 'includes/class-vexpay-marketplace.php';
 		require_once VEXPAY_GATEWAY_PATH . 'includes/class-vexpay-marketplace-admin.php';
 		require_once VEXPAY_GATEWAY_PATH . 'includes/vexpay-functions.php';
+		// Shared VEX Pay core (copied from the VEX Pay monorepo; namespaced, no cURL) and the contract bridge.
+		foreach ( array( 'ApiError', 'Contract', 'Webhook', 'Client' ) as $vexpay_core_file ) {
+			require_once VEXPAY_GATEWAY_PATH . 'includes/core/' . $vexpay_core_file . '.php';
+		}
+		require_once VEXPAY_GATEWAY_PATH . 'includes/class-vexpay-contract.php';
 		require_once VEXPAY_GATEWAY_PATH . 'includes/class-vexpay-webhook.php';
 		require_once VEXPAY_GATEWAY_PATH . 'includes/class-vexpay-poller.php';
 		require_once VEXPAY_GATEWAY_PATH . 'includes/class-vexpay-gateway.php';

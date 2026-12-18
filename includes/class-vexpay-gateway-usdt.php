@@ -253,6 +253,7 @@ class VEXPay_Gateway_USDT extends WC_Payment_Gateway {
 		}
 
 		$order->update_meta_data( VEXPay_Helpers::META_EXTERNAL_REF, $external_ref );
+		VEXPay_Contract::start_attempt( $order ); // A new try: an earlier failure no longer closes the order.
 		$order->update_meta_data( self::META_SESSION_ID, (string) $session['id'] );
 		$order->update_meta_data( VEXPay_Helpers::META_STATUS, 'PENDING' );
 		$order->update_status( 'pending', __( 'Awaiting USDT payment (VEXPay hosted checkout).', 'vexpay-gateway-for-woocommerce' ) );
@@ -283,44 +284,81 @@ class VEXPay_Gateway_USDT extends WC_Payment_Gateway {
 
 		$client  = $this->get_api_client();
 		$session = $client->get_checkout_session( $session_id );
-		if ( is_wp_error( $session ) || empty( $session['paymentId'] ) ) {
+		if ( is_wp_error( $session ) || ! is_array( $session ) ) {
+			return;
+		}
+		if ( empty( $session['paymentId'] ) ) {
+			// The session ran out with no payment: the order fails (contract `EXPIRED`).
+			if ( in_array( (string) ( $session['status'] ?? '' ), array( 'expired', 'canceled' ), true ) ) {
+				$this->apply_payment_result(
+					$order,
+					array(
+						'status'      => 'EXPIRED',
+						'failureCode' => (string) $session['status'],
+					),
+					'',
+					true
+				);
+			}
 			return;
 		}
 		$payment = $client->get_payment( (string) $session['paymentId'] );
 		if ( is_wp_error( $payment ) ) {
 			return;
 		}
-		$this->apply_payment_result( $order, $payment );
+		$this->apply_payment_result( $order, $payment, '', self::session_is_over( $session ) );
+	}
+
+	/**
+	 * Whether a checkout session can't take a payment any more (true), still can (false), or its
+	 * state is unknown (null).
+	 *
+	 * @param array $session GET /v1/checkout-sessions/:id.
+	 * @return bool|null
+	 */
+	public static function session_is_over( array $session ): ?bool {
+		$state = (string) ( $session['status'] ?? '' );
+		if ( '' === $state ) {
+			return null;
+		}
+		// `open`, `processing` and `failed` (a failed try) can still be paid.
+		return in_array( $state, array( 'paid', 'canceled', 'expired' ), true );
 	}
 
 	/**
 	 * Apply a USDT payment (webhook `data` or GET /v1/payments/:id) to the order.
 	 *
 	 * An underpaid transfer is COMPLETED at VEXPay (the funds are credited to the store's
-	 * USDT balance) but must not complete the order: it goes on hold for the merchant.
+	 * USDT balance) but must not complete the order: it goes on hold for the merchant. Decisions
+	 * follow the store-plugin contract ({@see VEXPay_Contract}): a failed try while the hosted
+	 * session is still open doesn't fail the order; the buyer can still pay.
 	 *
-	 * @param WC_Order $order  Order.
-	 * @param array    $result Payment.
+	 * @param WC_Order  $order          Order.
+	 * @param array     $result         Payment.
+	 * @param string    $event          Webhook event, '' for polls.
+	 * @param bool|null $session_closed Whether the checkout session is over (null: unknown).
 	 */
-	public function apply_payment_result( WC_Order $order, array $result ): void {
-		$status    = isset( $result['status'] ) ? strtoupper( (string) $result['status'] ) : '';
-		$underpaid = ! empty( $result['underpaid'] ) || 'UNDERPAID' === ( $result['failureCode'] ?? '' );
-		$amount    = isset( $result['amountUsdt'] ) ? (string) $result['amountUsdt'] : '';
-		$network   = isset( $result['network'] ) ? (string) $result['network'] : '';
+	public function apply_payment_result( WC_Order $order, array $result, string $event = '', ?bool $session_closed = null ): void {
+		$decision = VEXPay_Contract::decide( VEXPay_Contract::facts( $order ), $result, $event, $session_closed );
+		$action   = VEXPay_Contract::action( $decision );
+		if ( 'ignore' === $action ) {
+			return;
+		}
+		$status  = VEXPay_Contract::status_of( $result, $event );
+		$amount  = isset( $result['amountUsdt'] ) ? (string) $result['amountUsdt'] : '';
+		$network = isset( $result['network'] ) ? (string) $result['network'] : '';
 
 		if ( ! empty( $result['paymentId'] ) ) {
 			$order->update_meta_data( VEXPay_Helpers::META_PAYMENT_ID, (string) $result['paymentId'] );
 		}
-		$order->update_meta_data( VEXPay_Helpers::META_STATUS, $underpaid && 'COMPLETED' === $status ? 'UNDERPAID' : $status );
+		VEXPay_Contract::remember( $order, $decision );
 
 		$tx_hash = ! empty( $result['txHashes'] ) && is_array( $result['txHashes'] ) ? (string) $result['txHashes'][0] : '';
 		if ( '' !== $tx_hash ) {
 			$order->set_transaction_id( $tx_hash );
 		}
 
-		$action = VEXPay_Helpers::map_payment_status( $status );
-
-		if ( 'complete' === $action && $underpaid ) {
+		if ( 'underpaid' === $action ) {
 			if ( ! $order->has_status( 'on-hold' ) ) {
 				$order->update_status(
 					'on-hold',
@@ -345,9 +383,12 @@ class VEXPay_Gateway_USDT extends WC_Payment_Gateway {
 					)
 				);
 			}
-		} elseif ( 'fail' === $action && ! $order->is_paid() ) {
+		} elseif ( 'fail' === $action ) {
 			$reason = ! empty( $result['failureCode'] ) ? (string) $result['failureCode'] : $status;
 			$order->update_status( 'failed', 'VEXPay USDT: ' . $reason );
+		} else {
+			// `hold` keeps the order pending; `refund` isn't sent for USDT (refunds go from the balance).
+			VEXPay_Contract::note_follow_up( $order, $action, (string) ( $result['paymentId'] ?? '' ) );
 		}
 
 		$order->save();

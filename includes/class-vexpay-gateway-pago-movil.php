@@ -219,6 +219,7 @@ class VEXPay_Gateway_Pago_Movil extends WC_Payment_Gateway {
 		}
 
 		$order->update_meta_data( VEXPay_Helpers::META_EXTERNAL_REF, $external_ref );
+		VEXPay_Contract::start_attempt( $order ); // A new try: an earlier failure no longer closes the order.
 		$order->update_meta_data( self::META_SESSION_ID, (string) $session['id'] );
 		$order->update_meta_data( VEXPay_Helpers::META_STATUS, 'PENDING' );
 		$order->update_status( 'pending', __( 'Awaiting Pago Móvil (VEX Pay hosted checkout).', 'vexpay-gateway-for-woocommerce' ) );
@@ -301,6 +302,24 @@ class VEXPay_Gateway_Pago_Movil extends WC_Payment_Gateway {
 			$this->apply_refund_update( $order, $result );
 			return;
 		}
+		// The store-plugin contract decides first: a late or repeated outcome changes nothing, and a
+		// payment after the store cancelled the order (or one short of the total) is flagged, not
+		// paid. Partial payments, overpayment and refunds stay this gateway's own rules below.
+		$decision = VEXPay_Contract::decide( VEXPay_Contract::facts( $order ), $result, $event, true );
+		$contract = VEXPay_Contract::action( $decision );
+		if ( 'ignore' === $contract ) {
+			return;
+		}
+		VEXPay_Contract::remember( $order, $decision );
+		if ( 'paid_after_cancel' === $contract || 'underpaid' === $contract ) {
+			if ( ! empty( $result['paymentId'] ) ) {
+				$order->update_meta_data( VEXPay_Helpers::META_PAYMENT_ID, (string) $result['paymentId'] );
+			}
+			VEXPay_Contract::note_follow_up( $order, $contract, (string) ( $result['paymentId'] ?? '' ) );
+			$order->save();
+			return;
+		}
+
 		$noted  = (string) $order->get_meta( VEXPay_Helpers::META_PM_PAID_NOTED );
 		$update = VEXPay_Helpers::pago_movil_order_update( $result, $event, $order->is_paid(), $noted );
 

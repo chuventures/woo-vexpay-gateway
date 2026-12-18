@@ -1,0 +1,14 @@
+{
+  "language": "php",
+  "namespace": "VexPay\\WooGateway\\Core",
+  "without": [
+    "CurlTransport.php"
+  ],
+  "coreVersion": "1.2.0",
+  "files": [
+    "ApiError.php",
+    "Client.php",
+    "Contract.php",
+    "Webhook.php"
+  ]
+}

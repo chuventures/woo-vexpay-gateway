@@ -327,6 +327,10 @@ class WC_Order {
 		return $this->paid;
 	}
 
+	public function get_status() {
+		return $this->status;
+	}
+
 	public function payment_complete( $txn = '' ): void {
 		$this->paid   = true;
 		$this->status = 'processing';

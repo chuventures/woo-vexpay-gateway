@@ -20,50 +20,67 @@ class VEXPay_Webhook {
 	}
 
 	/**
-	 * Handle POST.
+	 * Handle POST, in the VEX Pay store-plugin contract's order: valid JSON → our reference → a
+	 * known order → `VexPay-Signature` (timestamped, 5 minutes) → apply. A payment that isn't
+	 * this store's gets 200 `{"received":true}`, like an unknown order, so VEX Pay doesn't retry.
 	 */
 	public static function handle(): void {
 		$raw = file_get_contents( 'php://input' );
 		if ( false === $raw ) {
 			$raw = '';
 		}
-
-		$settings = get_option( 'woocommerce_vexpay_settings', array() );
-		$secret   = isset( $settings['webhook_secret'] ) ? (string) $settings['webhook_secret'] : '';
-
-		$signature = '';
-		if ( isset( $_SERVER['HTTP_X_WEBHOOK_SIGNATURE'] ) ) {
-			$signature = sanitize_text_field( wp_unslash( $_SERVER['HTTP_X_WEBHOOK_SIGNATURE'] ) );
+		$header = '';
+		if ( isset( $_SERVER['HTTP_VEXPAY_SIGNATURE'] ) ) {
+			$header = sanitize_text_field( wp_unslash( $_SERVER['HTTP_VEXPAY_SIGNATURE'] ) );
 		}
 
-		if ( ! VEXPay_Helpers::verify_webhook_signature( $raw, $secret, $signature ) ) {
+		$result = VEXPay_Contract::webhook( $raw, $header, array( __CLASS__, 'lookup' ) );
+		if ( 'bad_signature' === $result['outcome'] ) {
 			VEXPay_Logger::error( 'Webhook signature verification failed.' );
-			status_header( 401 );
-			echo esc_html__( 'Invalid signature', 'vexpay-gateway-for-woocommerce' );
-			exit;
+		} elseif ( 'applied' === $result['outcome'] ) {
+			VEXPay_Logger::info( 'Webhook received: ' . $result['event'] );
+			self::reconcile( $result['event'], $result['data'] );
 		}
 
-		$payload = json_decode( $raw, true );
-		if ( ! is_array( $payload ) ) {
-			status_header( 400 );
-			echo esc_html__( 'Invalid JSON', 'vexpay-gateway-for-woocommerce' );
-			exit;
-		}
-
-		$event = isset( $payload['event'] ) ? (string) $payload['event'] : '';
-		$data  = isset( $payload['data'] ) && is_array( $payload['data'] ) ? $payload['data'] : array();
-
-		VEXPay_Logger::info( 'Webhook received: ' . $event );
-
-		self::reconcile( $event, $data );
-
-		status_header( 200 );
-		echo 'ok';
+		status_header( (int) $result['http'] );
+		header( 'Content-Type: application/json; charset=utf-8' );
+		echo wp_json_encode( $result['body'] );
 		exit;
 	}
 
 	/**
-	 * Reconcile order from webhook data.
+	 * What the contract needs about the order a reference names, or null when there is none.
+	 *
+	 * @param string $reference Checkout reference.
+	 * @return array|null
+	 */
+	public static function lookup( string $reference ): ?array {
+		$order = self::find_order( array( 'externalRef' => $reference ) );
+		if ( ! $order ) {
+			return null;
+		}
+		$settings = get_option( 'woocommerce_vexpay_settings', array() );
+		return array(
+			'secret'        => isset( $settings['webhook_secret'] ) ? (string) $settings['webhook_secret'] : '',
+			'stored'        => VEXPay_Contract::facts( $order ),
+			'sessionClosed' => self::session_closed_for( $order->get_payment_method() ),
+		);
+	}
+
+	/**
+	 * Whether a payment method's checkout is over when VEX Pay reports an outcome. Card débito
+	 * and Pago Móvil outcomes are final (owner 2026-12-17); USDT's hosted session can still be paid
+	 * after a failed try, so its webhook doesn't know (the thank-you sync reads the session).
+	 *
+	 * @param string $method WooCommerce payment method id.
+	 * @return bool|null
+	 */
+	public static function session_closed_for( string $method ): ?bool {
+		return 'vexpay_usdt' === $method ? null : true;
+	}
+
+	/**
+	 * Reconcile the order of an accepted webhook.
 	 *
 	 * @param string $event Event name.
 	 * @param array  $data  Payload data.
@@ -87,7 +104,7 @@ class VEXPay_Webhook {
 
 		if ( $order->get_payment_method() === 'vexpay_usdt' ) {
 			if ( str_starts_with( $event, 'payment.' ) && ! empty( $gateways['vexpay_usdt'] ) && $gateways['vexpay_usdt'] instanceof VEXPay_Gateway_USDT ) {
-				$gateways['vexpay_usdt']->apply_payment_result( $order, $data );
+				$gateways['vexpay_usdt']->apply_payment_result( $order, $data, $event );
 			}
 			return;
 		}
@@ -109,23 +126,7 @@ class VEXPay_Webhook {
 
 		/** @var VEXPay_Gateway $gateway */
 		$gateway = $gateways['vexpay'];
-
-		// Normalize receipt-like array from webhook data.
-		$receipt = $data;
-		if ( empty( $receipt['status'] ) && str_starts_with( $event, 'payment.' ) ) {
-			$map = array(
-				'payment.completed' => 'COMPLETED',
-				'payment.failed'    => 'FAILED',
-				'payment.canceled'  => 'CANCELED',
-				'payment.reversed'  => 'REVERSED',
-				'payment.pending'   => 'PENDING',
-			);
-			if ( isset( $map[ $event ] ) ) {
-				$receipt['status'] = $map[ $event ];
-			}
-		}
-
-		$gateway->apply_payment_result( $order, $receipt );
+		$gateway->apply_payment_result( $order, $data, $event );
 	}
 
 	/**
