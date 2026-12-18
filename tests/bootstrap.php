@@ -51,6 +51,7 @@ foreach ( array( 'ApiError', 'Contract', 'Webhook', 'Client' ) as $vexpay_core_f
 	require_once dirname( __DIR__ ) . '/includes/core/' . $vexpay_core_file . '.php';
 }
 require_once __DIR__ . '/contract/ContractRunner.php';
+require_once dirname( __DIR__ ) . '/includes/class-vexpay-contract.php';
 require_once dirname( __DIR__ ) . '/includes/class-vexpay-helpers.php';
 require_once dirname( __DIR__ ) . '/includes/class-vexpay-logger.php';
 require_once dirname( __DIR__ ) . '/includes/class-vexpay-api-client.php';

@@ -704,25 +704,6 @@ class VEXPay_Helpers {
 	}
 
 	/**
-	 * Verify VEXPay webhook HMAC.
-	 *
-	 * Signature header format: sha256=<hex>
-	 *
-	 * @param string $raw_body       Raw request body.
-	 * @param string $secret         Endpoint secret.
-	 * @param string $signature_header Header value.
-	 * @return bool
-	 */
-	public static function verify_webhook_signature( string $raw_body, string $secret, string $signature_header ): bool {
-		if ( '' === $secret || '' === $signature_header ) {
-			return false;
-		}
-
-		$expected = 'sha256=' . hash_hmac( 'sha256', $raw_body, $secret );
-		return hash_equals( $expected, trim( $signature_header ) );
-	}
-
-	/**
 	 * Map VEXPay payment status to a Woo action hint.
 	 *
 	 * @param string $status VEXPay status.
@@ -744,27 +725,6 @@ class VEXPay_Helpers {
 			default:
 				return 'ignore';
 		}
-	}
-
-	/**
-	 * Drops an action a late webhook would apply backwards. Webhooks can arrive out of order
-	 * (a retried payment.pending after payment.completed, or the buyer's earlier failed attempt
-	 * after the paid one), so a paid order is never put back on hold or failed, and a refunded
-	 * order is never paid again.
-	 *
-	 * @param string $action      Action from map_payment_status().
-	 * @param bool   $is_paid     Whether the order is already paid.
-	 * @param bool   $is_refunded Whether the order is already refunded.
-	 * @return string The action, or 'ignore'.
-	 */
-	public static function forward_only_action( string $action, bool $is_paid, bool $is_refunded ): string {
-		if ( $is_refunded && 'refund' !== $action ) {
-			return 'ignore';
-		}
-		if ( $is_paid && ( 'hold' === $action || 'fail' === $action ) ) {
-			return 'ignore';
-		}
-		return $action;
 	}
 
 	/**

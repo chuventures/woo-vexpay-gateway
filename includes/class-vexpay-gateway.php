@@ -1343,6 +1343,7 @@ class VEXPay_Gateway extends WC_Payment_Gateway {
 
 		// OTP is requested on the confirmation page (customer taps “Send code”).
 		$order->update_meta_data( VEXPay_Helpers::META_EXTERNAL_REF, $external_ref );
+		VEXPay_Contract::start_attempt( $order ); // A new try: an earlier failure no longer closes the order.
 		$order->update_meta_data( VEXPay_Helpers::META_DEBTOR_ID, $debtor_id );
 		$order->update_meta_data( VEXPay_Helpers::META_DEBTOR_PHONE, $debtor_phone );
 		$order->update_meta_data( VEXPay_Helpers::META_DEBTOR_BANK, $bank_simf );
@@ -2997,19 +2998,23 @@ class VEXPay_Gateway extends WC_Payment_Gateway {
 	}
 
 	/**
-	 * Apply API receipt to order.
+	 * Apply API receipt to order, by the VEX Pay store-plugin contract ({@see VEXPay_Contract}):
+	 * a débito outcome is final (no hosted session); a late or out-of-order event changes nothing;
+	 * an underpaid payment is held, not paid; a payment after the store cancelled the order is
+	 * flagged, not paid; a reversal of an order that was never paid is not reported as a refund.
 	 *
 	 * @param WC_Order $order  Order.
-	 * @param array    $result Receipt.
+	 * @param array    $result Receipt (webhook `data`, execute result or a poll).
+	 * @param string   $event  Webhook event, '' otherwise.
 	 */
-	public function apply_payment_result( WC_Order $order, array $result ): void {
-		$status = isset( $result['status'] ) ? strtoupper( (string) $result['status'] ) : '';
-		$mapped = VEXPay_Helpers::map_payment_status( $status );
-		$action = VEXPay_Helpers::forward_only_action( $mapped, $order->is_paid(), $order->has_status( 'refunded' ) );
-		if ( 'ignore' === $action && 'ignore' !== $mapped ) {
-			// A late webhook; leave the order, its stored status and its payment id as they are.
+	public function apply_payment_result( WC_Order $order, array $result, string $event = '' ): void {
+		$decision = VEXPay_Contract::decide( VEXPay_Contract::facts( $order ), $result, $event, true );
+		$action   = VEXPay_Contract::action( $decision );
+		if ( 'ignore' === $action ) {
+			// A late, repeated or unknown update; leave the order, its stored status and its payment id as they are.
 			return;
 		}
+		$status = VEXPay_Contract::status_of( $result, $event );
 		if ( ! empty( $result['paymentId'] ) ) {
 			$order->update_meta_data( VEXPay_Helpers::META_PAYMENT_ID, (string) $result['paymentId'] );
 		}
@@ -3019,7 +3024,7 @@ class VEXPay_Gateway extends WC_Payment_Gateway {
 		}
 		$this->store_fx_meta_from_result( $order, $result );
 		VEXPay_Marketplace::capture_reported_splits( $order, $result, false );
-		$order->update_meta_data( VEXPay_Helpers::META_STATUS, $status );
+		VEXPay_Contract::remember( $order, $decision );
 
 		if ( 'complete' === $action ) {
 			$txn = ! empty( $result['bankReference'] ) ? (string) $result['bankReference'] : (string) ( $result['paymentId'] ?? '' );
@@ -3042,6 +3047,8 @@ class VEXPay_Gateway extends WC_Payment_Gateway {
 			}
 		} elseif ( 'hold' === $action && ! $order->has_status( array( 'on-hold', 'pending' ) ) ) {
 			$order->update_status( 'on-hold', __( 'VEXPay payment pending.', 'vexpay-gateway-for-woocommerce' ) );
+		} else {
+			VEXPay_Contract::note_follow_up( $order, $action, (string) ( $result['paymentId'] ?? '' ) );
 		}
 
 		$order->save();
