@@ -1046,6 +1046,33 @@ class VEXPay_Helpers {
 		return in_array( $code, array( '202', '00' ), true );
 	}
 
+
+	/**
+	 * Buyer message for a refused hosted checkout: the store's minimum when the cart is below
+	 * it (API error amount_below_minimum), otherwise the given fallback.
+	 *
+	 * @param mixed  $error    WP_Error from the API client, or anything else.
+	 * @param string $fallback Message for every other failure.
+	 */
+	public static function checkout_session_error_message( $error, string $fallback ): string {
+		if ( ! ( $error instanceof WP_Error ) ) {
+			return $fallback;
+		}
+		$data = $error->get_error_data();
+		$body = is_array( $data ) && isset( $data['body'] ) && is_array( $data['body'] ) ? $data['body'] : array();
+		if ( 'amount_below_minimum' !== ( $body['error'] ?? '' ) ) {
+			return $fallback;
+		}
+		$minimum = isset( $body['minimumUsd'] ) && is_numeric( $body['minimumUsd'] ) ? (float) $body['minimumUsd'] : 0.0;
+		if ( $minimum <= 0 ) {
+			return __( 'Your order is below the minimum amount for this payment method. Please add more to your cart or choose another payment method.', 'vexpay-gateway-for-woocommerce' );
+		}
+		return sprintf(
+			/* translators: %s: minimum order amount in US dollars, e.g. 1.00 */
+			__( 'The minimum for this payment method is US$%s. Please add more to your cart or choose another payment method.', 'vexpay-gateway-for-woocommerce' ),
+			number_format( $minimum, 2, '.', ',' )
+		);
+	}
 	/**
 	 * Human-readable error from a rejected débito OTP response.
 	 *

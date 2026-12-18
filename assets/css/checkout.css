@@ -1680,6 +1680,50 @@
 	}
 }
 
+/*
+ * Cédula, phone and bank: one row each. Themes add paragraph margins, tall label line-heights
+ * and the browser's fieldset frame, which spread the three fields over the whole box. Rows put
+ * the label beside its inputs once the box is wide enough; on phones they stack tightly.
+ */
+.vexpay-checkout-panel fieldset.vexpay-account-details {
+	container-type: inline-size;
+	gap: 0.6rem;
+	min-width: 0;
+	margin: 0.15rem 0 0;
+	padding: 0.15rem 0 0;
+	border: 0;
+}
+
+.vexpay-checkout-panel .vexpay-account-details > .vexpay-field-group {
+	gap: 0.3rem;
+	/* WooCommerce's `#payment div.form-row` / `#payment p` rules carry an id: only !important wins. */
+	margin: 0 !important;
+	padding: 0 !important;
+	float: none;
+	width: 100%;
+}
+
+/* WooCommerce's .form-row clearfix (::before/::after with content) becomes extra grid cells. */
+.vexpay-checkout-panel .vexpay-account-details > .vexpay-field-group::before,
+.vexpay-checkout-panel .vexpay-account-details > .vexpay-field-group::after {
+	content: none;
+	display: none;
+}
+
+.vexpay-checkout-panel .vexpay-account-details > .vexpay-field-group > label {
+	margin: 0;
+	padding: 0;
+	line-height: 1.2;
+}
+
+@container (min-width: 30rem) {
+	.vexpay-checkout-panel .vexpay-account-details > .vexpay-field-group {
+		grid-template-columns: 7.5rem minmax(0, 1fr);
+		align-items: center;
+		column-gap: 0.75rem;
+	}
+}
+
 .vexpay-checkout-panel .vexpay-field-label,
 .vexpay-checkout-panel .vexpay-fields label {
 	font-family: var(--vex-font-display);
@@ -2052,6 +2096,53 @@ select.vexpay-split-prefix::-ms-expand {
 	transform: rotate(-135deg);
 	margin-bottom: 0;
 	margin-top: 0.2rem;
+}
+
+/*
+ * Themes style every <button>: Hello Elementor's reset sets inline-block, nowrap and its own
+ * padding, and Elementor kits add uppercase, letter-spacing and hover colors. Those rules are as
+ * specific as `.vexpay-bank-trigger` and load later, so they won: the trigger stopped being a row
+ * and the chevron collapsed into a bar under the bank name. One class deeper keeps our look.
+ */
+.vexpay-bank-picker .vexpay-bank-trigger,
+.vexpay-bank-picker .vexpay-bank-trigger:hover,
+.vexpay-bank-picker .vexpay-bank-trigger:focus,
+.vexpay-bank-picker .vexpay-bank-trigger:active {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 0.5rem;
+	width: 100%;
+	max-width: 100%;
+	margin: 0;
+	padding: 0.4rem 0.6rem;
+	background-color: #fff;
+	color: inherit;
+	box-shadow: none;
+	font: inherit;
+	font-weight: 400;
+	letter-spacing: normal;
+	line-height: 1.35;
+	text-align: left;
+	text-decoration: none;
+	text-transform: none;
+	white-space: normal;
+}
+
+.vexpay-checkout-panel .vexpay-bank-picker .vexpay-bank-trigger {
+	padding: 0.45rem 0.7rem;
+	font-family: var(--vex-font-body);
+	font-size: 0.92rem;
+	color: var(--vex-ink);
+}
+
+.vexpay-checkout-panel .vexpay-bank-picker .vexpay-bank-trigger:focus,
+.vexpay-checkout-panel .vexpay-bank-picker .vexpay-bank-trigger:focus-visible {
+	box-shadow: 0 0 0 3px rgba(97, 58, 143, 0.16);
+}
+
+.vexpay-bank-picker .vexpay-bank-chevron {
+	display: inline-block;
 }
 
 .vexpay-bank-list {
