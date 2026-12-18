@@ -202,6 +202,17 @@ class VEXPay_Gateway extends WC_Payment_Gateway {
 				'label'   => __( 'Display BCV VES amount at checkout (display only)', 'vexpay-gateway-for-woocommerce' ),
 				'default' => 'yes',
 			),
+			'checkout_language'   => array(
+				'title'       => __( 'Checkout language', 'vexpay-gateway-for-woocommerce' ),
+				'type'        => 'select',
+				'default'     => 'auto',
+				'options'     => array(
+					'auto' => __( 'Same as the site', 'vexpay-gateway-for-woocommerce' ),
+					'es'   => __( 'Spanish', 'vexpay-gateway-for-woocommerce' ),
+					'en'   => __( 'English', 'vexpay-gateway-for-woocommerce' ),
+				),
+				'description' => __( 'Language of the VEX Pay payment boxes, buttons and messages your buyers see. "Same as the site" follows the site language; any Spanish variant uses Spanish. The admin screens keep your own language.', 'vexpay-gateway-for-woocommerce' ),
+			),
 			'marketplace_splits'  => array(
 				'title'       => __( 'Marketplace splits', 'vexpay-gateway-for-woocommerce' ),
 				'type'        => 'checkbox',
@@ -700,7 +711,7 @@ class VEXPay_Gateway extends WC_Payment_Gateway {
 		);
 		echo '</span></p>';
 
-		echo '<p class="form-row form-row-wide vexpay-field-group vexpay-bank-field">';
+		echo '<div class="form-row form-row-wide vexpay-field-group vexpay-bank-field">';
 		echo '<label id="vexpay_debtor_bank_label">' . esc_html__( 'Bank', 'vexpay-gateway-for-woocommerce' ) . '&nbsp;<abbr class="required" title="required">*</abbr></label>';
 		echo '<input type="hidden" name="vexpay_debtor_bank" id="vexpay_debtor_bank" value="' . esc_attr( $debtor_bank ) . '" />';
 		echo '<div class="vexpay-bank-picker" data-vexpay-bank-picker>';
@@ -733,7 +744,7 @@ class VEXPay_Gateway extends WC_Payment_Gateway {
 			echo '<span class="vexpay-bank-code">(' . esc_html( $bank['code'] ) . ')</span>';
 			echo '</span></li>';
 		}
-		echo '</ul></div></p>';
+		echo '</ul></div></div>';
 
 		echo '</fieldset>';
 		echo '<p class="vexpay-checkout-secure">';
@@ -2356,7 +2367,7 @@ class VEXPay_Gateway extends WC_Payment_Gateway {
 		);
 		echo '</span></p>';
 
-		echo '<p class="form-row form-row-wide vexpay-field-group vexpay-bank-field">';
+		echo '<div class="form-row form-row-wide vexpay-field-group vexpay-bank-field">';
 		echo '<label id="vexpay_debtor_bank_label">' . esc_html__( 'Bank', 'vexpay-gateway-for-woocommerce' ) . '&nbsp;<abbr class="required" title="required">*</abbr></label>';
 		echo '<input type="hidden" name="vexpay_debtor_bank" id="vexpay_debtor_bank" value="' . esc_attr( $profile['bank'] ) . '" />';
 		echo '<div class="vexpay-bank-picker" data-vexpay-bank-picker>';
@@ -2389,7 +2400,7 @@ class VEXPay_Gateway extends WC_Payment_Gateway {
 			echo '<span class="vexpay-bank-code">(' . esc_html( $bank_row['code'] ) . ')</span>';
 			echo '</span></li>';
 		}
-		echo '</ul></div></p>';
+		echo '</ul></div></div>';
 
 		echo '<p class="vexpay-otp-actions">';
 		echo '<button type="submit" class="button alt vexpay-otp-submit">' . esc_html__( 'Save & continue', 'vexpay-gateway-for-woocommerce' ) . '</button>';

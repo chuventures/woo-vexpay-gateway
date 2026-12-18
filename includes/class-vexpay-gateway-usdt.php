@@ -248,7 +248,7 @@ class VEXPay_Gateway_USDT extends WC_Payment_Gateway {
 		if ( is_wp_error( $session ) || empty( $session['id'] ) || empty( $session['url'] ) ) {
 			$message = is_wp_error( $session ) ? $session->get_error_message() : 'invalid session response';
 			VEXPay_Logger::error( sprintf( 'USDT checkout session failed for order %d: %s', $order_id, $message ) );
-			wc_add_notice( __( 'USDT payments are not available right now. Please choose another payment method.', 'vexpay-gateway-for-woocommerce' ), 'error' );
+			wc_add_notice( VEXPay_Helpers::checkout_session_error_message( $session, __( 'USDT payments are not available right now. Please choose another payment method.', 'vexpay-gateway-for-woocommerce' ) ), 'error' );
 			return array( 'result' => 'failure' );
 		}
 

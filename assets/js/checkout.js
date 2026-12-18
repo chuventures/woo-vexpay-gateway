@@ -77,6 +77,10 @@
 			$picker.data('vexpayBound', true);
 
 			var $input = $picker.closest('.vexpay-bank-field').find('#vexpay_debtor_bank');
+			if (!$input.length) {
+				// Older markup put the picker in a <p>, which browsers split apart: look wider.
+				$input = $picker.closest('fieldset, .payment_box, form').find('#vexpay_debtor_bank').first();
+			}
 			var $list = $picker.find('.vexpay-bank-list');
 			var $trigger = $picker.find('.vexpay-bank-trigger');
 			var placeholder = $picker.find('.vexpay-bank-placeholder').text();
