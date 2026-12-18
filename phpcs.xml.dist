@@ -4,6 +4,8 @@
 	<file>.</file>
 	<exclude-pattern>*/vendor/*</exclude-pattern>
 	<exclude-pattern>*/tests/*</exclude-pattern>
+	<!-- Shared VEX Pay core, copied in from the monorepo (copy-core.mjs); edited there, not here. -->
+	<exclude-pattern>*/includes/core/*</exclude-pattern>
 	<exclude-pattern>*/node_modules/*</exclude-pattern>
 	<rule ref="WordPress">
 		<exclude name="WordPress.Files.FileName"/>
