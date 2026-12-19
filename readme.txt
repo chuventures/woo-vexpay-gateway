@@ -4,7 +4,7 @@ Tags: woocommerce, payments, venezuela, c2p, pago movil
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 8.1
-Stable tag: 1.6.1
+Stable tag: 1.6.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -149,6 +149,11 @@ Google Fonts: [Google Fonts Terms of Service](https://developers.google.com/font
 
 == Changelog ==
 
+= 1.6.2 =
+* Fix: two WooCommerce stores connected to the same VEX Pay account could act on each other's orders. Both called their order 42 `wc_order_42`, so a payment for one store's order 42 could mark the other store's order 42 paid, failed or refunded. Each store now adds its own short id to new order references (`wc_order_42_<id>`), and every webhook and status check is applied only when its payment or checkout matches the one the plugin saved on the order. An event for another store's order is answered with 200 and `"ignored":"not_this_store"` (so VEX Pay doesn't retry it) and logged when debug logging is on.
+* Orders created before 1.6.2 keep working: they are matched by the payment and checkout ids saved on them.
+* Fix: after a failed débito inmediato, a new try no longer checks the status of the earlier payment while the buyer enters the new code.
+
 = 1.6.1 =
 * Fix: débito inmediato orders failed with "Select your bank" even after the buyer picked one. The bank picker sat inside a paragraph, which browsers split apart, so the chosen bank never reached the order.
 * Fix: on themes that style every button (Hello Elementor and other Elementor kits), the bank picker lost its layout: uppercase text and a stray bar under the bank name.
@@ -204,6 +209,9 @@ Google Fonts: [Google Fonts Terms of Service](https://developers.google.com/font
 * Initial release: C2P intent + OTP, webhooks, refunds, Blocks support.
 
 == Upgrade Notice ==
+
+= 1.6.2 =
+Important if two stores share one VEX Pay account: a store now only acts on payments it created. No settings change.
 
 = 1.6.1 =
 Fixes débito inmediato orders failing with "Select your bank", the bank picker layout on Elementor themes, and adds a Checkout language setting.

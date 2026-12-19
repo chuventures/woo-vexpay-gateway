@@ -1355,6 +1355,7 @@ class VEXPay_Gateway extends WC_Payment_Gateway {
 		// OTP is requested on the confirmation page (customer taps “Send code”).
 		$order->update_meta_data( VEXPay_Helpers::META_EXTERNAL_REF, $external_ref );
 		VEXPay_Contract::start_attempt( $order ); // A new try: an earlier failure no longer closes the order.
+		VEXPay_Helpers::retire_payment_id( $order ); // The poller must not read the earlier try's payment.
 		$order->update_meta_data( VEXPay_Helpers::META_DEBTOR_ID, $debtor_id );
 		$order->update_meta_data( VEXPay_Helpers::META_DEBTOR_PHONE, $debtor_phone );
 		$order->update_meta_data( VEXPay_Helpers::META_DEBTOR_BANK, $bank_simf );
@@ -2641,6 +2642,12 @@ class VEXPay_Gateway extends WC_Payment_Gateway {
 		$bank_simf    = VEXPay_Helpers::format_simf_bank_code( $order->get_meta( VEXPay_Helpers::META_DEBTOR_BANK ) );
 		$ves          = (float) $order->get_meta( VEXPay_Helpers::META_VES_AMOUNT );
 		$external_ref = (string) $order->get_meta( VEXPay_Helpers::META_EXTERNAL_REF );
+		if ( ! VEXPay_Helpers::is_own_reference( $external_ref ) ) {
+			// Empty, or `wc_order_<id>` from before 1.6.2 (another store can have the same): this try
+			// gets the store's own reference. An earlier try's payment is still known by its saved id.
+			$external_ref = VEXPay_Helpers::external_ref_for_order( (int) $order_id );
+			$order->update_meta_data( VEXPay_Helpers::META_EXTERNAL_REF, $external_ref );
+		}
 
 		if ( $ves <= 0 ) {
 			$fx  = $this->get_order_fx_display( $order );
@@ -2662,7 +2669,7 @@ class VEXPay_Gateway extends WC_Payment_Gateway {
 			'nombre'      => VEXPay_Helpers::payer_nombre_from_order( $order ),
 			'otp'         => $token,
 			'concepto'    => VEXPay_Helpers::debit_concepto_for_order( $order ),
-			'externalRef' => '' !== $external_ref ? $external_ref : VEXPay_Helpers::external_ref_for_order( (int) $order_id ),
+			'externalRef' => $external_ref,
 		);
 
 		$body   = VEXPay_Marketplace::with_splits( $body, $order, VEXPay_Marketplace::METHOD_DEBIT );

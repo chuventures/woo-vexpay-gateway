@@ -11,7 +11,7 @@ defined( 'ABSPATH' ) || exit;
  * Pago Móvil gateway. Reuses the primary `vexpay` gateway's API key and Sandbox toggle.
  *
  * Flow: process_payment() creates a VEX Pay checkout session limited to Pago Móvil
- * (reference = `wc_order_<id>`) and redirects the buyer to the hosted page, which shows
+ * (reference = `wc_order_<id>_<site id>`) and redirects the buyer to the hosted page, which shows
  * where to send the Pago Móvil. The buyer may pay in several transfers: each one that
  * doesn't complete the payment sends `payment.pending` with `paidVesAmount`, and the
  * order goes On hold. `payment.completed` pays the order; an expiry with money on it
@@ -21,7 +21,7 @@ defined( 'ABSPATH' ) || exit;
 class VEXPay_Gateway_Pago_Movil extends WC_Payment_Gateway {
 
 	/** Checkout session id (cs_…) for the order's current attempt. */
-	public const META_SESSION_ID = '_vexpay_checkout_session_id';
+	public const META_SESSION_ID = VEXPay_Helpers::META_SESSION_ID;
 
 	/** Hosted session lifetime before the first transfer (VEX Pay keeps a started payment open longer). */
 	private const SESSION_TTL_MINUTES = 60;
@@ -220,7 +220,7 @@ class VEXPay_Gateway_Pago_Movil extends WC_Payment_Gateway {
 
 		$order->update_meta_data( VEXPay_Helpers::META_EXTERNAL_REF, $external_ref );
 		VEXPay_Contract::start_attempt( $order ); // A new try: an earlier failure no longer closes the order.
-		$order->update_meta_data( self::META_SESSION_ID, (string) $session['id'] );
+		VEXPay_Helpers::remember_session_id( $order, (string) $session['id'] );
 		$order->update_meta_data( VEXPay_Helpers::META_STATUS, 'PENDING' );
 		$order->update_status( 'pending', __( 'Awaiting Pago Móvil (VEX Pay hosted checkout).', 'vexpay-gateway-for-woocommerce' ) );
 		$order->save();

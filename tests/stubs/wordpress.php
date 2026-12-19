@@ -36,6 +36,7 @@ function vexpay_test_reset(): void {
 		'orders'     => array(),
 		'cart'       => array(),
 		'cart_empty' => 0,
+		'gateways'   => array(),
 	);
 }
 vexpay_test_reset();
@@ -190,9 +191,19 @@ class VEXPay_Test_Session {
 	}
 }
 
+class VEXPay_Test_Gateways {
+	public function payment_gateways(): array {
+		return $GLOBALS['vexpay_test']['gateways'];
+	}
+}
+
 class VEXPay_Test_WC {
 	public $cart;
 	public $session;
+
+	public function payment_gateways() {
+		return new VEXPay_Test_Gateways();
+	}
 
 	public function __construct() {
 		$this->cart    = new VEXPay_Test_Cart();
@@ -383,6 +394,11 @@ function wc_get_orders( $args ) {
 		}
 		if ( isset( $args['status'] ) && ! in_array( $order->status, (array) $args['status'], true ) ) {
 			continue;
+		}
+		foreach ( $args['meta_query'] ?? array() as $clause ) {
+			if ( (string) $order->get_meta( $clause['key'] ) !== (string) $clause['value'] ) {
+				continue 2;
+			}
 		}
 		$out[] = $order;
 	}
