@@ -147,7 +147,7 @@ composer test
 
 `composer test` also runs every case of the VEX Pay store-plugin contract (the rules every VEX Pay store plugin answers webhooks and statuses by), one PHPUnit case per contract case (`vendor/bin/phpunit --testsuite contract --testdox`). The contract is pinned: `tests/contract/commerce-contract-1.1.0.tgz`, built in the VEX Pay monorepo with `pnpm commerce:contract:pack`. `includes/core/` is the shared PHP core (`VexPay\WooGateway\Core`), copied in from the monorepo by `packages/vexpay/commerce-core/scripts/copy-core.mjs php <this repo>/includes/core 'VexPay\WooGateway\Core' --without CurlTransport.php`: change it there, not here. To move to a new contract version, drop the new tarball in `tests/contract/`, bump `ContractRunner::VERSION`, copy the core again and make the cases pass.
 
-Woo's checkout references (`wc_order_<id>`) are prefix `wc_` + attempt id `order_<id>` in contract terms.
+Woo's checkout references (`wc_order_<id>_<site id>`; `wc_order_<id>` before 1.6.2) are prefix `wc_` + attempt id `order_<id>_<site id>` in contract terms. The site id (option `vexpay_site_id`, ten hex characters made once) keeps two stores on the same VEX Pay account apart. A webhook or poll result is applied only when its checkout session or payment id is one the plugin saved on the order, or, when the order has none yet, when its reference carries this store's site id (`VEXPay_Helpers::foreign_payment_reason()`); anything else gets 200 `{"received":true,"ignored":"not_this_store"}`.
 
 ### Manual E2E
 

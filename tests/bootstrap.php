@@ -63,3 +63,4 @@ require_once dirname( __DIR__ ) . '/includes/class-vexpay-gateway-vpos.php';
 require_once dirname( __DIR__ ) . '/includes/class-vexpay-gateway-usdt.php';
 require_once dirname( __DIR__ ) . '/includes/class-vexpay-gateway-pago-movil.php';
 require_once dirname( __DIR__ ) . '/includes/class-vexpay-poller.php';
+require_once dirname( __DIR__ ) . '/includes/class-vexpay-webhook.php';

@@ -22,7 +22,7 @@ defined( 'ABSPATH' ) || exit;
 class VEXPay_Contract {
 
 	/**
-	 * Checkout references: `wc_order_<id>` is prefix `wc_` + attempt id `order_<id>`.
+	 * Checkout references: `wc_order_<id>_<site id>` (1.6.2; `wc_order_<id>` before) is prefix `wc_` + attempt id `order_<id>_<site id>`.
 	 */
 	const PREFIXES = array( 'wc_' );
 

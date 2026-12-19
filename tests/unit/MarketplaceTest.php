@@ -43,6 +43,7 @@ final class MarketplaceTest extends TestCase {
 
 	protected function setUp(): void {
 		vexpay_test_reset();
+		update_option( VEXPay_Helpers::OPTION_SITE_ID, 'a1b2c3d4e5' );
 		$_POST = array();
 	}
 
@@ -106,12 +107,12 @@ final class MarketplaceTest extends TestCase {
 				array(
 					'merchantId' => self::A,
 					'amount'     => '2190.00',
-					'reference'  => 'wc_order_101',
+					'reference'  => 'wc_order_101_a1b2c3d4e5',
 				),
 				array(
 					'merchantId' => self::B,
 					'amount'     => '1095.00',
-					'reference'  => 'wc_order_101',
+					'reference'  => 'wc_order_101_a1b2c3d4e5',
 				),
 			),
 			$splits
@@ -466,7 +467,7 @@ final class MarketplaceTest extends TestCase {
 			'cardHolderId'    => 'V12345678',
 			'accountType'     => 0,
 			'cardType'        => 1,
-			'externalRef'     => 'wc_order_101',
+			'externalRef'     => 'wc_order_101_a1b2c3d4e5',
 		);
 	}
 
@@ -491,8 +492,8 @@ final class MarketplaceTest extends TestCase {
 		$order    = $this->two_comercio_order();
 		$expected = $this->expected_122_vpos_body();
 		$expected['splits'] = array(
-			array( 'merchantId' => self::A, 'amount' => '60.00', 'reference' => 'wc_order_101' ),
-			array( 'merchantId' => self::B, 'amount' => '30.00', 'reference' => 'wc_order_101' ),
+			array( 'merchantId' => self::A, 'amount' => '60.00', 'reference' => 'wc_order_101_a1b2c3d4e5' ),
+			array( 'merchantId' => self::B, 'amount' => '30.00', 'reference' => 'wc_order_101_a1b2c3d4e5' ),
 		);
 
 		$client = $this->createMock( VEXPay_API_Client::class );

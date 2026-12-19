@@ -210,10 +210,27 @@ class VEXPay_Poller {
 				continue;
 			}
 
-			$receipt     = VEXPay_Helpers::normalize_payment_lookup_result( $result );
+			$receipt = VEXPay_Helpers::normalize_payment_lookup_result( $result );
+			if ( empty( $receipt['paymentId'] ) ) {
+				// Read by this order's own payment id.
+				$receipt['paymentId'] = $payment_id;
+			}
+			$foreign = VEXPay_Helpers::foreign_payment_reason( $order, $receipt );
+			if ( '' !== $foreign ) {
+				VEXPay_Logger::info(
+					sprintf(
+						'Settlement poll: order #%d — lookup returned a payment that isn\'t this order\'s (%s; paymentId=%s, saved %s). Ignored.',
+						$order_id,
+						$foreign,
+						(string) $receipt['paymentId'],
+						$payment_id
+					)
+				);
+				continue;
+			}
 			$new_status  = isset( $receipt['status'] ) ? strtoupper( (string) $receipt['status'] ) : '';
 			$prev_status = strtoupper( $status );
-			$resolved_id = ! empty( $receipt['paymentId'] ) ? (string) $receipt['paymentId'] : $payment_id;
+			$resolved_id = (string) $receipt['paymentId'];
 
 			if ( '' === $new_status ) {
 				VEXPay_Logger::debug(

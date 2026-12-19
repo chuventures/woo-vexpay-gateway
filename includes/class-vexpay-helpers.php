@@ -26,6 +26,14 @@ class VEXPay_Helpers {
 	public const META_OTP_RESEND_AT = '_vexpay_otp_resend_at';
 	/** Unix timestamp of last settlement poll attempt. */
 	public const META_LAST_POLLED_AT = '_vexpay_last_polled_at';
+	/** Hosted checkout session id (USDT, Pago Móvil). */
+	public const META_SESSION_ID = '_vexpay_checkout_session_id';
+	/** Earlier hosted session ids of the order, comma-separated (1.6.2). */
+	public const META_PREVIOUS_SESSION_IDS = '_vexpay_previous_session_ids';
+	/** Earlier payment ids of the order, comma-separated (1.6.2). */
+	public const META_PREVIOUS_PAYMENT_IDS = '_vexpay_previous_payment_ids';
+	/** Option: this store's short id in checkout references (1.6.2). */
+	public const OPTION_SITE_ID = 'vexpay_site_id';
 	/** VPOS only — never store more than last4 / a brand label. */
 	public const META_CARD_LAST4 = '_vexpay_card_last4';
 	public const META_CARD_BRAND = '_vexpay_card_brand';
@@ -110,13 +118,162 @@ class VEXPay_Helpers {
 	}
 
 	/**
-	 * Build externalRef for an order (max 64 chars).
+	 * Build externalRef for an order (max 64 chars): `wc_order_<id>_<site id>`. The site id keeps
+	 * two stores on the same VEX Pay account from sharing `wc_order_42` (1.6.2). Orders created
+	 * before 1.6.2 keep their `wc_order_<id>` reference in {@see self::META_EXTERNAL_REF}.
 	 *
 	 * @param int $order_id Order ID.
 	 * @return string
 	 */
 	public static function external_ref_for_order( int $order_id ): string {
-		return 'wc_order_' . $order_id;
+		return 'wc_order_' . $order_id . '_' . self::site_id();
+	}
+
+	/**
+	 * This store's short id for checkout references: made once (a hash, not the site URL in
+	 * clear) and kept in an option, so it never changes for the store.
+	 *
+	 * @return string Ten lower-case hex characters.
+	 */
+	public static function site_id(): string {
+		$id = get_option( self::OPTION_SITE_ID, '' );
+		if ( is_string( $id ) && 1 === preg_match( '/^[a-f0-9]{10}$/', $id ) ) {
+			return $id;
+		}
+		$seed = function_exists( 'home_url' ) ? (string) home_url() : '';
+		$id   = substr( hash( 'sha256', $seed . '|' . bin2hex( random_bytes( 16 ) ) ), 0, 10 );
+		update_option( self::OPTION_SITE_ID, $id, true );
+		return $id;
+	}
+
+	/**
+	 * The WooCommerce order id a checkout reference names, or null when the reference isn't one
+	 * this store could have made: `wc_order_<id>` (before 1.6.2, any store) or
+	 * `wc_order_<id>_<this store's site id>`. Another store's `wc_order_<id>_<its site id>` is null.
+	 *
+	 * @param string $reference Checkout reference.
+	 * @return int|null
+	 */
+	public static function order_id_from_reference( string $reference ): ?int {
+		if ( 1 === preg_match( '/^wc_order_(\d+)$/', $reference, $m ) ) {
+			return (int) $m[1];
+		}
+		if ( 1 === preg_match( '/^wc_order_(\d+)_([a-f0-9]{10})$/', $reference, $m ) && self::site_id() === $m[2] ) {
+			return (int) $m[1];
+		}
+		return null;
+	}
+
+	/**
+	 * Whether a reference names this store for sure (the 1.6.2 format with this store's site id).
+	 *
+	 * @param string $reference Checkout reference.
+	 * @return bool
+	 */
+	public static function is_own_reference( string $reference ): bool {
+		return 1 === preg_match( '/^wc_order_\d+_([a-f0-9]{10})$/', $reference, $m ) && self::site_id() === $m[1];
+	}
+
+	/**
+	 * A comma-separated id list kept in order meta.
+	 *
+	 * @param WC_Order $order Order.
+	 * @param string   $key   Meta key.
+	 * @return string[]
+	 */
+	private static function meta_id_list( $order, string $key ): array {
+		$raw = (string) $order->get_meta( $key );
+		return '' === $raw ? array() : array_values( array_filter( explode( ',', $raw ), 'strlen' ) );
+	}
+
+	/**
+	 * Add an id to a meta id list (the last ten are kept). Doesn't save.
+	 *
+	 * @param WC_Order $order Order.
+	 * @param string   $key   Meta key.
+	 * @param string   $id    Id.
+	 */
+	private static function push_meta_id( $order, string $key, string $id ): void {
+		$list   = self::meta_id_list( $order, $key );
+		$list[] = $id;
+		$list   = array_slice( array_values( array_unique( $list ) ), -10 );
+		$order->update_meta_data( $key, implode( ',', $list ) );
+	}
+
+	/**
+	 * Save a new hosted checkout session id on the order; the one it replaces stays known, so a
+	 * late event of the earlier session (a refund request, say) is still this order's. Doesn't save.
+	 *
+	 * @param WC_Order $order      Order.
+	 * @param string   $session_id New session id.
+	 */
+	public static function remember_session_id( $order, string $session_id ): void {
+		$current = (string) $order->get_meta( self::META_SESSION_ID );
+		if ( '' !== $current && $current !== $session_id ) {
+			self::push_meta_id( $order, self::META_PREVIOUS_SESSION_IDS, $current );
+		}
+		$order->update_meta_data( self::META_SESSION_ID, $session_id );
+	}
+
+	/**
+	 * A new direct (card débito) attempt: the earlier payment id stops being the current one (so
+	 * the poller doesn't read the old payment for the new try) but stays known. Doesn't save.
+	 *
+	 * @param WC_Order $order Order.
+	 */
+	public static function retire_payment_id( $order ): void {
+		$current = (string) $order->get_meta( self::META_PAYMENT_ID );
+		if ( '' !== $current ) {
+			self::push_meta_id( $order, self::META_PREVIOUS_PAYMENT_IDS, $current );
+			$order->delete_meta_data( self::META_PAYMENT_ID );
+		}
+	}
+
+	/**
+	 * Why a VEX Pay update (webhook `data` or a poll result) is not this order's, or '' when it is.
+	 *
+	 * Two stores on one VEX Pay account both had order 42, and before 1.6.2 both called it
+	 * `wc_order_42`, so a reference alone can't prove an update is ours. The ids the plugin saved
+	 * when it created the payment can:
+	 * 1. An update naming a checkout session is ours only if that session is one this order opened.
+	 * 2. Else, an update naming a payment this order already knows is ours.
+	 * 3. Else, a reference in this store's own format (with its site id) is ours; that covers the
+	 *    first update of a new payment, before its id is saved.
+	 * 4. Anything else (another payment id, or an old-format reference with nothing to compare) isn't.
+	 *
+	 * @param WC_Order $order Order the update's reference or payment id led to.
+	 * @param array    $data  Webhook `data` or payment.
+	 * @return string '' (ours), `session_mismatch`, `payment_mismatch` or `unverified`.
+	 */
+	public static function foreign_payment_reason( $order, array $data ): string {
+		$event_session = isset( $data['checkoutSession'] ) && is_array( $data['checkoutSession'] ) && is_scalar( $data['checkoutSession']['id'] ?? null )
+			? (string) $data['checkoutSession']['id'] : '';
+		$event_payment = is_scalar( $data['paymentId'] ?? null ) ? (string) $data['paymentId'] : '';
+
+		$sessions = self::meta_id_list( $order, self::META_PREVIOUS_SESSION_IDS );
+		$current  = (string) $order->get_meta( self::META_SESSION_ID );
+		if ( '' !== $current ) {
+			$sessions[] = $current;
+		}
+		if ( '' !== $event_session && array() !== $sessions ) {
+			return in_array( $event_session, $sessions, true ) ? '' : 'session_mismatch';
+		}
+
+		$payments = self::meta_id_list( $order, self::META_PREVIOUS_PAYMENT_IDS );
+		$current  = (string) $order->get_meta( self::META_PAYMENT_ID );
+		if ( '' !== $current ) {
+			$payments[] = $current;
+		}
+		if ( '' !== $event_payment && in_array( $event_payment, $payments, true ) ) {
+			return '';
+		}
+
+		$reference = VEXPay_Contract::reference_of( $data );
+		if ( null !== $reference && self::is_own_reference( $reference ) ) {
+			return '';
+		}
+
+		return '' !== $event_payment && array() !== $payments ? 'payment_mismatch' : 'unverified';
 	}
 
 	/**

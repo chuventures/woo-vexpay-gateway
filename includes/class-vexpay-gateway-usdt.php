@@ -12,7 +12,7 @@ defined( 'ABSPATH' ) || exit;
  * this gateway reuses the primary `vexpay` gateway's API key and Sandbox toggle.
  *
  * Flow: process_payment() creates a VEXPay checkout session limited to USDT
- * (reference = `wc_order_<id>`) and redirects the buyer to VEXPay's hosted page,
+ * (reference = `wc_order_<id>_<site id>`) and redirects the buyer to VEXPay's hosted page,
  * which shows the deposit address. Settlement arrives as a `payment.completed`
  * webhook whose `checkoutSession.reference` identifies the order; the thank-you
  * page also re-reads the session in case the webhook was missed.
@@ -20,7 +20,7 @@ defined( 'ABSPATH' ) || exit;
 class VEXPay_Gateway_USDT extends WC_Payment_Gateway {
 
 	/** Checkout session id (cs_…) for the order's current USDT attempt. */
-	public const META_SESSION_ID = '_vexpay_checkout_session_id';
+	public const META_SESSION_ID = VEXPay_Helpers::META_SESSION_ID;
 
 	/** On-chain transfers can take a while to confirm; keep the hosted session open this long. */
 	private const SESSION_TTL_MINUTES = 60;
@@ -254,7 +254,7 @@ class VEXPay_Gateway_USDT extends WC_Payment_Gateway {
 
 		$order->update_meta_data( VEXPay_Helpers::META_EXTERNAL_REF, $external_ref );
 		VEXPay_Contract::start_attempt( $order ); // A new try: an earlier failure no longer closes the order.
-		$order->update_meta_data( self::META_SESSION_ID, (string) $session['id'] );
+		VEXPay_Helpers::remember_session_id( $order, (string) $session['id'] );
 		$order->update_meta_data( VEXPay_Helpers::META_STATUS, 'PENDING' );
 		$order->update_status( 'pending', __( 'Awaiting USDT payment (VEXPay hosted checkout).', 'vexpay-gateway-for-woocommerce' ) );
 		$order->save();

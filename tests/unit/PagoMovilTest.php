@@ -214,7 +214,7 @@ final class PagoMovilTest extends TestCase {
 		$this->assertSame( 'success', $result['result'] );
 		$this->assertSame( 'https://pay.vexpay.test/cs_new', $result['redirect'] );
 		$this->assertSame( array( 'pago_movil' ), $gateway->client->created[0]['methods'] );
-		$this->assertSame( 'wc_order_9', $gateway->client->created[0]['reference'] );
+		$this->assertSame( 'wc_order_9_' . VEXPay_Helpers::site_id(), $gateway->client->created[0]['reference'] );
 		$this->assertSame( 'cs_new', $order->get_meta( VEXPay_Gateway_Pago_Movil::META_SESSION_ID ) );
 		$this->assertSame( 'pending', $order->status );
 	}

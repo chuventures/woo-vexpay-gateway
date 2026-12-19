@@ -389,7 +389,8 @@ final class HelpersTest extends TestCase {
 	}
 
 	public function test_external_ref(): void {
-		$this->assertSame( 'wc_order_42', VEXPay_Helpers::external_ref_for_order( 42 ) );
+		update_option( VEXPay_Helpers::OPTION_SITE_ID, 'a1b2c3d4e5' );
+		$this->assertSame( 'wc_order_42_a1b2c3d4e5', VEXPay_Helpers::external_ref_for_order( 42 ) );
 	}
 
 	public function test_format_connection_success(): void {
